@@ -13,8 +13,8 @@
 | :--- | :--- | :---: | :---: | :---: |
 | **Phase 0** | **Super Admin Foundation** | 🟢 **COMPLETED** | 6 Modules | 6 / 6 |
 | **Phase 1** | **Core Portals & Deep Profiles** | 🟢 **COMPLETED** | 7 Modules | 7 / 7 |
-| **Phase 2** | **Daily Operations & Academics** | 🟡 **NEXT UP** | 3 Modules | 0 / 3 |
-| **Phase 3** | **LMS & Assessment Suite** | ⚪ *Queued* | 5 Modules | 0 / 5 |
+| **Phase 2** | **Daily Operations & Academics** | 🟢 **COMPLETED** | 3 Modules | 3 / 3 |
+| **Phase 3** | **LMS & Assessment Suite** | 🟡 **NEXT UP** | 5 Modules | 0 / 5 |
 | **Phase 4** | **Fees, Finance & Library** | ⚪ *Queued* | 4 Modules | 0 / 4 |
 | **Phase 5** | **School Facilities & Extended Modules**| ⚪ *Queued* | 5 Modules | 0 / 5 |
 | **Phase 6** | **Reports, Certificates & Notifications**| ⚪ *Queued* | 4 Modules | 0 / 4 |
@@ -33,9 +33,9 @@ Legend:
 ### 1. User Roles & Portals (Point 1 & 25)
 - [x] ✅ **Super Admin Portal** (`/dashboard` or `/admin`) — Full system control, branch management, global settings.
 - [x] ✅ **School Admin / Principal Portal** (`/admin`) — Day-to-day campus management.
-- [x] ✅ **Teacher Portal** (`/teacher`) — Workspace with assigned classes, subjects, student lists.
-- [x] ✅ **Student Portal** (`/student`) — Enrolled classes, subjects, profile, attendance snapshot.
-- [x] ✅ **Parent Portal** (`/parent`) — Child monitoring switcher, marks, attendance, fee dues.
+- [x] ✅ **Teacher Portal** (`/teacher`) — Workspace with assigned classes, subjects, student lists, attendance, timetable, notices.
+- [x] ✅ **Student Portal** (`/student`) — Enrolled classes, subjects, profile, attendance history, class routine, notices.
+- [x] ✅ **Parent Portal** (`/parent`) — Child monitoring switcher, marks, attendance breakdown, class routine, notices.
 - [x] ✅ **Accountant Portal** (`/accountant`) — Fee collections, dues, financial dashboard.
 - [ ] ⚪ **Librarian Portal** (`/librarian`) — Book inventory, issue/return tracker *(Phase 4)*.
 - [x] ✅ **Role-Based Routing & Access Guard** — Handled via `MY_Controller::require_role()` & `Auth::_redirect_user()`.
@@ -44,8 +44,8 @@ Legend:
 ---
 
 ### 2. Multi-Role Dashboards (Point 2)
-- [x] ✅ **Super Admin Dashboard** — Real-time stats (Schools, Students, Teachers, Classes), quick actions, recent admissions.
-- [x] ✅ **Teacher Workspace Dashboard** — My classes, assigned subjects, enrolled student count, action shortcuts.
+- [x] ✅ **Super Admin Dashboard** — Real-time stats (Students, Faculty, Classes, Live Attendance rate, Notice Board).
+- [x] ✅ **Teacher Workspace Dashboard** — My classes, assigned subjects, enrolled student count, action shortcuts, notice board.
 - [x] ✅ **Student Learning Dashboard** — Class badge, attendance rate, enrolled subjects, notice board.
 - [x] ✅ **Parent Monitoring Dashboard** — Child profile card, attendance rate (92.5%), avg marks (84%), fee status.
 - [x] ✅ **Accountant Dashboard** — Fee collection metrics, dues, invoice counters.
@@ -80,55 +80,59 @@ Legend:
 
 ---
 
-### 6. Attendance Management (Point 6) — ⏳ *Phase 2*
-- [ ] ⏳ **Daily Roll-Call Register** — Take attendance by Class & Section with Date selector.
-- [ ] ⏳ **Attendance Statuses** — `Present`, `Absent`, `Late`, `Leave / Half-Day`.
-- [ ] ⏳ **Monthly Attendance Analytics** — Total working days, present percentage calculation.
-- [ ] ⏳ **Student & Parent Attendance View** — Monthly calendar breakdown, low attendance alerts (<75%).
-- [ ] ⏳ **Teacher Attendance Record** — Staff check-in / check-out tracking.
+### 6. Attendance Management (Point 6) — 🟢 *Phase 2 Completed*
+- [x] ✅ **Daily Roll-Call Register** (`/attendance`) — Take and edit attendance by Class, Section, and Date.
+- [x] ✅ **Attendance Statuses & Shortcuts** — `Present`, `Absent`, `Late`, `Leave` with 1-click "Mark All Present" & "Mark All Absent".
+- [x] ✅ **Monthly Attendance Matrix Report** (`/attendance/report`) — Full month calendar grid (1..31) with status badges and % calculation.
+- [x] ✅ **Individual Student Attendance Breakdown** (`/attendance/student/(:num)`) — 4-card metric breakdown and 30-day log.
+- [x] ✅ **Teacher Attendance Workflow** (`/teacher/attendance`) — Teachers take roll-call for their assigned classes.
+- [x] ✅ **Student Portal Attendance** (`/student/attendance`) — Personal attendance rate and exam eligibility status (>75%).
+- [x] ✅ **Parent Portal Attendance** (`/parent/attendance`) — Child attendance rate and daily history log.
 
 ---
 
-### 7. Timetable Management (Point 7) — ⏳ *Phase 2*
-- [ ] ⏳ **Class Timetable Builder** — Weekly grid (Monday – Saturday, custom time slots / periods).
-- [ ] ⏳ **Teacher Timetable ("My Schedule")** — Personal schedule view for teachers.
-- [ ] ⏳ **Student Timetable ("My Class Schedule")** — Class routine display for students and parents.
+### 7. Timetable Management (Point 7) — 🟢 *Phase 2 Completed*
+- [x] ✅ **Class Timetable Grid** (`/timetables`) — Visual weekly period scheduler (Monday–Saturday) by Class & Section.
+- [x] ✅ **Period Slot Scheduler Modal** — Assign Day, Time Slot (e.g. 09:00 - 10:00), Subject, Faculty Teacher, and Classroom.
+- [x] ✅ **Teacher Timetable ("My Schedule")** (`/teacher/timetable`) — Personalized weekly routine showing assigned class hours and rooms.
+- [x] ✅ **Student Timetable ("My Routine")** (`/student/timetable`) — Student weekly schedule.
+- [x] ✅ **Parent Timetable View** (`/parent/timetable`) — Parent view of child's timetable.
 
 ---
 
-### 8. LMS & Learning Materials (Point 8) — ⚪ *Phase 3*
-- [ ] ⚪ **Subject Courses & Chapters** — Unit/Chapter hierarchy per subject.
-- [ ] ⚪ **Multi-Format Material Uploads** — PDF notes, PowerPoint slides, Word docs, Images.
-- [ ] ⚪ **Video Lectures & Embeds** — Video uploads & YouTube/Vimeo embed links.
-- [ ] ⚪ **Student Material Viewer** — Download & in-browser reading portal.
+### 8. LMS & Learning Materials (Point 8) — ⏳ *Phase 3 Next*
+- [ ] ⏳ **Subject Courses & Chapters** — Unit/Chapter hierarchy per subject.
+- [ ] ⏳ **Multi-Format Material Uploads** — PDF notes, PowerPoint slides, Word docs, Images.
+- [ ] ⏳ **Video Lectures & Embeds** — Video uploads & YouTube/Vimeo embed links.
+- [ ] ⏳ **Student Material Viewer** — Download & in-browser reading portal.
 
 ---
 
-### 9. Assignments & Homework (Point 9) — ⚪ *Phase 3*
-- [ ] ⚪ **Create Assignment** — Title, subject, class/section, due date, instructions, question attachments.
-- [ ] ⚪ **Student Assignment Portal** — View active homework, download question sheets, upload file submissions.
-- [ ] ⚪ **Teacher Evaluation & Grading** — Review submissions, assign marks (e.g. 18/20), feedback remarks.
+### 9. Assignments & Homework (Point 9) — ⏳ *Phase 3 Next*
+- [ ] ⏳ **Create Assignment** — Title, subject, class/section, due date, instructions, question attachments.
+- [ ] ⏳ **Student Assignment Portal** — View active homework, download question sheets, upload file submissions.
+- [ ] ⏳ **Teacher Evaluation & Grading** — Review submissions, assign marks (e.g. 18/20), feedback remarks.
 
 ---
 
-### 10. Quiz System (Point 10) — ⚪ *Phase 3*
-- [ ] ⚪ **Quiz Builder** — MCQ, True/False, Multiple choice, Short answer.
-- [ ] ⚪ **Quiz Settings** — Time limits (timers), random question shuffle, passing marks.
-- [ ] ⚪ **Auto-Evaluation & Results** — Real-time score generation, student attempt history.
+### 10. Quiz System (Point 10) — ⏳ *Phase 3 Next*
+- [ ] ⏳ **Quiz Builder** — MCQ, True/False, Multiple choice, Short answer.
+- [ ] ⏳ **Quiz Settings** — Time limits (timers), random question shuffle, passing marks.
+- [ ] ⏳ **Auto-Evaluation & Results** — Real-time score generation, student attempt history.
 
 ---
 
-### 11. Online Examination System (Point 11) — ⚪ *Phase 3*
-- [ ] ⚪ **Exam Scheduling** — Exam names (Mid-Term, Final, Unit Test), dates, timings.
-- [ ] ⚪ **Exam Question Papers** — Create and assign papers by class & subject.
-- [ ] ⚪ **Student Online Exam Portal** — Secure exam taking interface with countdown timer.
+### 11. Online Examination System (Point 11) — ⏳ *Phase 3 Next*
+- [ ] ⏳ **Exam Scheduling** — Exam names (Mid-Term, Final, Unit Test), dates, timings.
+- [ ] ⏳ **Exam Question Papers** — Create and assign papers by class & subject.
+- [ ] ⏳ **Student Online Exam Portal** — Secure exam taking interface with countdown timer.
 
 ---
 
-### 12. Marks, Results & PDF Report Cards (Point 12) — ⚪ *Phase 3*
-- [ ] ⚪ **Marks Entry Sheet** — Subject-wise marks entry by teachers.
-- [ ] ⚪ **Automatic Performance Computations** — Total marks, percentage, grade (A+, A, B, C, F), class rank, pass/fail status.
-- [ ] ⚪ **Printable / Downloadable PDF Report Card** — Professional school report card generation.
+### 12. Marks, Results & PDF Report Cards (Point 12) — ⏳ *Phase 3 Next*
+- [ ] ⏳ **Marks Entry Sheet** — Subject-wise marks entry by teachers.
+- [ ] ⏳ **Automatic Performance Computations** — Total marks, percentage, grade (A+, A, B, C, F), class rank, pass/fail status.
+- [ ] ⏳ **Printable / Downloadable PDF Report Card** — Professional school report card generation.
 
 ---
 
@@ -143,15 +147,16 @@ Legend:
 
 ### 14. Parent Management (Point 14)
 - [x] ✅ **Parent Profile & Directory** — Father, Mother, Guardian details, contact records.
-- [x] ✅ **Dedicated Parent Portal** — Child switcher, attendance rate, avg marks, dues.
+- [x] ✅ **Dedicated Parent Portal** — Child switcher, attendance rate, avg marks, dues, class routine.
 - [ ] ⚪ **Direct Parent-Teacher Communication Channel** *(Phase 5)*.
 
 ---
 
-### 15. Communication & Notice Board (Point 15) — ⏳ *Phase 2*
-- [ ] ⏳ **Notice Board System** — Admin & Principal publish school notices.
-- [ ] ⏳ **Targeted Audience** — Everyone, Teachers Only, Students Only, Parents Only, Specific Class.
-- [ ] ⏳ **Urgent Notice Banner** — Critical alert popup/banner on dashboards.
+### 15. Communication & Notice Board (Point 15) — 🟢 *Phase 2 Completed*
+- [x] ✅ **Notice Board System** (`/notices`) — Admin & Principal publish school notices and announcements.
+- [x] ✅ **Targeted Audience Dispatch** — Everyone (School Wide), Teachers Only, Students Only, Parents Only.
+- [x] ✅ **Pinned Announcements** — Priority pinned notices with alert badge.
+- [x] ✅ **Role-Specific Notice Feed** — Tailored feeds on Admin, Teacher, Student, and Parent dashboards.
 
 ---
 
@@ -169,7 +174,7 @@ Legend:
 
 ---
 
-### 18. Hostel Management (Point 18) — ⚪ *Phase 5*
+### 18. Hostel Management (Hostel) — ⚪ *Phase 5*
 - [ ] ⚪ **Hostels & Buildings** — Boys hostel, Girls hostel.
 - [ ] ⚪ **Room & Bed Allocations** — Room capacity, bed assignments.
 - [ ] ⚪ **Hostel Fee & Warden Records**.
@@ -200,7 +205,7 @@ Legend:
 
 ### 22. Reports & Analytics (Point 22) — ⚪ *Phase 6*
 - [ ] ⚪ **Student Reports** — Class-wise strength, gender statistics, admission trends.
-- [ ] ⚪ **Attendance Reports** — Class-wise monthly attendance sheets, absentee lists.
+- [x] ✅ **Attendance Reports** — Class-wise monthly attendance matrix, absentee records.
 - [ ] ⚪ **Exam Performance Reports** — Class averages, subject-wise pass rates, top rankers.
 - [ ] ⚪ **Financial Reports** — Total collections, monthly income vs dues, expense summaries.
 
@@ -227,13 +232,13 @@ Legend:
 - [x] ✅ `students` & `parents` — Full student & guardian relational schema.
 - [x] ✅ `teachers` & `teacher_subjects` — Teacher profiles & academic allocation matrix.
 - [x] ✅ `admission_applications` — Admission workflow pipeline.
-- [ ] ⏳ `attendance` & `attendance_details` *(Phase 2)*.
-- [ ] ⏳ `timetables` *(Phase 2)*.
-- [ ] ⏳ `notices` *(Phase 2)*.
-- [ ] ⚪ `courses`, `lessons`, `learning_materials` *(Phase 3)*.
-- [ ] ⚪ `assignments`, `assignment_submissions` *(Phase 3)*.
-- [ ] ⚪ `quizzes`, `quiz_questions`, `quiz_attempts` *(Phase 3)*.
-- [ ] ⚪ `exams`, `exam_results`, `marks` *(Phase 3)*.
+- [x] ✅ `attendance` — Daily attendance roll-call & records.
+- [x] ✅ `timetables` — Weekly class & teacher schedules.
+- [x] ✅ `notices` — Targeted announcements.
+- [ ] ⏳ `courses`, `lessons`, `learning_materials` *(Phase 3)*.
+- [ ] ⏳ `assignments`, `assignment_submissions` *(Phase 3)*.
+- [ ] ⏳ `quizzes`, `quiz_questions`, `quiz_attempts` *(Phase 3)*.
+- [ ] ⏳ `exams`, `exam_results`, `marks` *(Phase 3)*.
 - [ ] ⚪ `fee_types`, `fee_structures`, `fee_invoices`, `fee_payments` *(Phase 4)*.
 - [ ] ⚪ `books`, `book_categories`, `book_issues` *(Phase 4)*.
 - [ ] ⚪ `leave_requests` *(Phase 4)*.
@@ -258,7 +263,16 @@ Legend:
 - **Demo Seed Data:** Seeded realistic demo accounts for all roles with default password `12345678`.
 - **Portal Switcher:** Added interactive switcher in topbar and sidebar navigation.
 
-### ⏳ Phase 2: Daily Operations & Academics (Next Up)
-- Module 6: Attendance Management System.
-- Module 7: Weekly Timetable Scheduler.
-- Module 15: School Notice Board & Announcements.
+### 🚀 Phase 2: Daily Operations & Academics (Completed — Aug 23, 2026)
+- **Database Migrations:** Created `attendance`, `timetables`, and `notices` tables.
+- **Attendance Management:** Daily roll-call register (`/attendance`), batch marking shortcuts ("Mark All Present / Absent"), monthly matrix report (`/attendance/report`), and individual student attendance breakdown (`/attendance/student/(:num)`).
+- **Timetable Scheduling:** Weekly period routine grid builder (`/timetables`) with slot modal (Day, Subject, Teacher, Time, Room).
+- **Notice Board:** Communication hub (`/notices`) with audience targeting (`everyone`, `teachers`, `students`, `parents`) and pinned alerts.
+- **Role Integrations:** Integrated attendance roll-call, personal schedule ("My Schedule"), and notice feeds into Teacher (`/teacher`), Student (`/student`), and Parent (`/parent`) portals.
+
+### ⏳ Phase 3: LMS & Assessment Suite (Next Up)
+- Module 8: LMS Study Materials (PDF notes, Video lectures, Word/PPT attachments).
+- Module 9: Assignment / Homework System (Upload submissions & Teacher grading).
+- Module 10: Online Quiz System (MCQs, Timers, Auto-evaluations).
+- Module 11: Online Examination Engine.
+- Module 12: Marks Entry & PDF Report Card Generator.

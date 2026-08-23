@@ -12,7 +12,7 @@
 	<div class="ms-auto">
 		<div class="btn-group">
 			<a href="<?= site_url('students/create'); ?>" class="btn btn-primary"><i class="bx bx-user-plus me-1"></i> New Admission</a>
-			<a href="<?= site_url('teachers/create'); ?>" class="btn btn-outline-primary"><i class="bx bx-plus me-1"></i> Add Teacher</a>
+			<a href="<?= site_url('attendance'); ?>" class="btn btn-outline-primary"><i class="bx bx-calendar-check me-1"></i> Daily Roll Call</a>
 		</div>
 	</div>
 </div>
@@ -73,12 +73,12 @@
 			<div class="card-body">
 				<div class="d-flex align-items-center">
 					<div>
-						<p class="mb-0 text-secondary">Fees Collected (MTD)</p>
-						<h4 class="my-1 text-info">₹8,50,000</h4>
-						<p class="mb-0 font-13 text-success"><i class="bx bx-trending-up"></i> 92% Collected</p>
+						<p class="mb-0 text-secondary">Today's Attendance</p>
+						<h4 class="my-1 text-info"><?= $today_attendance->present_rate; ?>%</h4>
+						<p class="mb-0 font-13 text-success"><i class="bx bx-check-double"></i> <?= $today_attendance->present_count; ?> Present Today</p>
 					</div>
 					<div class="widgets-icons-2 rounded-circle bg-light-info text-info ms-auto">
-						<i class='bx bx-dollar-circle'></i>
+						<i class='bx bx-calendar-check'></i>
 					</div>
 				</div>
 			</div>
@@ -90,29 +90,29 @@
 <!-- Quick Operational Action Buttons -->
 <div class="card radius-10 mb-4">
 	<div class="card-header bg-transparent border-bottom">
-		<h6 class="mb-0 fw-bold"><i class="bx bx-bolt-circle me-1 text-warning"></i> Core School Operations Hub</h6>
+		<h6 class="mb-0 fw-bold"><i class="bx bx-bolt-circle me-1 text-warning"></i> Core Operations Hub</h6>
 	</div>
 	<div class="card-body">
 		<div class="row row-cols-2 row-cols-md-4 g-3 text-center">
 			<div class="col">
-				<a href="<?= site_url('students/create'); ?>" class="card radius-10 bg-light-primary border-0 p-3 h-100 text-decoration-none text-primary">
-					<i class="bx bx-user-plus fs-1 mb-2"></i>
-					<h6 class="mb-0 fw-bold">Student Admission</h6>
-					<small class="text-muted">Register & assign class</small>
+				<a href="<?= site_url('attendance'); ?>" class="card radius-10 bg-light-success border-0 p-3 h-100 text-decoration-none text-success">
+					<i class="bx bx-check-shield fs-1 mb-2"></i>
+					<h6 class="mb-0 fw-bold">Daily Roll Call</h6>
+					<small class="text-muted">Take / edit attendance</small>
 				</a>
 			</div>
 			<div class="col">
-				<a href="<?= site_url('students/applications'); ?>" class="card radius-10 bg-light-info border-0 p-3 h-100 text-decoration-none text-info">
-					<i class="bx bx-git-repo-forked fs-1 mb-2"></i>
-					<h6 class="mb-0 fw-bold">Admission Workflow</h6>
-					<small class="text-muted">Review & approve apps</small>
+				<a href="<?= site_url('timetables'); ?>" class="card radius-10 bg-light-primary border-0 p-3 h-100 text-decoration-none text-primary">
+					<i class="bx bx-calendar-week fs-1 mb-2"></i>
+					<h6 class="mb-0 fw-bold">Class Timetables</h6>
+					<small class="text-muted">Weekly period routine</small>
 				</a>
 			</div>
 			<div class="col">
-				<a href="<?= site_url('teachers/create'); ?>" class="card radius-10 bg-light-success border-0 p-3 h-100 text-decoration-none text-success">
-					<i class="bx bx-user-voice fs-1 mb-2"></i>
-					<h6 class="mb-0 fw-bold">Add Teacher</h6>
-					<small class="text-muted">Create faculty profile</small>
+				<a href="<?= site_url('notices'); ?>" class="card radius-10 bg-light-info border-0 p-3 h-100 text-decoration-none text-info">
+					<i class="bx bx-broadcast fs-1 mb-2"></i>
+					<h6 class="mb-0 fw-bold">Notice Board</h6>
+					<small class="text-muted">School announcements</small>
 				</a>
 			</div>
 			<div class="col">
@@ -195,43 +195,37 @@
 		</div>
 	</div>
 
-	<!-- Side Shortcuts & Applications Summary -->
+	<!-- Side Shortcuts & Notices Snapshot -->
 	<div class="col-12 col-lg-4">
-		<!-- Admission Applications Snapshot -->
+		<!-- School Notices Snapshot -->
 		<div class="card radius-10 mb-3">
 			<div class="card-header bg-transparent">
 				<div class="d-flex align-items-center">
 					<div>
-						<h6 class="mb-0 fw-bold"><i class="bx bx-file me-1 text-info"></i> Admission Applications</h6>
+						<h6 class="mb-0 fw-bold"><i class="bx bx-broadcast me-1 text-danger"></i> School Notice Board</h6>
 					</div>
 					<div class="ms-auto">
-						<a href="<?= site_url('students/applications'); ?>" class="btn btn-sm btn-outline-info">View All</a>
+						<a href="<?= site_url('notices'); ?>" class="btn btn-sm btn-outline-danger">Manage</a>
 					</div>
 				</div>
 			</div>
 			<div class="card-body">
-				<?php if (!empty($recent_applications)): ?>
+				<?php if (!empty($recent_notices)): ?>
 					<div class="list-group list-group-flush">
-						<?php foreach ($recent_applications as $app): ?>
-							<div class="list-group-item px-0 d-flex justify-content-between align-items-center">
-								<div>
-									<h6 class="mb-0 font-14 fw-bold"><?= htmlspecialchars($app->student_first_name . ' ' . $app->student_last_name); ?></h6>
-									<small class="text-muted"><?= htmlspecialchars($app->class_name); ?> &bull; <?= htmlspecialchars($app->application_no); ?></small>
-								</div>
-								<div>
-									<?php if ($app->status == 'approved'): ?>
-										<span class="badge bg-success">Approved</span>
-									<?php elseif ($app->status == 'under_review'): ?>
-										<span class="badge bg-info">Under Review</span>
-									<?php else: ?>
-										<span class="badge bg-warning text-dark"><?= ucfirst($app->status); ?></span>
+						<?php foreach (array_slice($recent_notices, 0, 3) as $n): ?>
+							<div class="list-group-item px-0">
+								<div class="d-flex justify-content-between align-items-center mb-1">
+									<h6 class="mb-0 font-14 fw-bold text-dark"><?= htmlspecialchars($n->title); ?></h6>
+									<?php if ($n->is_pinned): ?>
+										<span class="badge bg-danger">Pinned</span>
 									<?php endif; ?>
 								</div>
+								<small class="text-muted"><?= date('d M Y', strtotime($n->publish_date)); ?> &bull; Target: <?= ucfirst($n->target_audience); ?></small>
 							</div>
 						<?php endforeach; ?>
 					</div>
 				<?php else: ?>
-					<p class="text-muted small mb-0">No active applications.</p>
+					<p class="text-muted small mb-0">No active notices.</p>
 				<?php endif; ?>
 			</div>
 		</div>

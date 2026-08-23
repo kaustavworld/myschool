@@ -12,11 +12,13 @@ class Dashboard extends MY_Controller {
 		$this->load->model('Setting_model');
 		$this->load->model('Student_model');
 		$this->load->model('Teacher_model');
+		$this->load->model('Attendance_model');
+		$this->load->model('Notice_model');
 	}
 
 	public function index()
 	{
-		$data['title'] = 'School Management Dashboard';
+		$data['title'] = 'School Operations Dashboard';
 		$data['active_menu'] = 'dashboard';
 
 		// Real counts from models
@@ -28,11 +30,15 @@ class Dashboard extends MY_Controller {
 		$data['total_subjects'] = $this->Academic_model->count_subjects();
 		$data['current_year']   = $this->Academic_model->get_current_year();
 
+		// Real-time daily attendance & notices
+		$data['today_attendance']    = $this->Attendance_model->get_today_summary();
+		$data['recent_notices']      = $this->Notice_model->get_notices();
+
 		// Recent students and applications
-		$data['recent_students'] = $this->Student_model->get_students(['limit' => 5]);
+		$data['recent_students']     = $this->Student_model->get_students(['limit' => 5]);
 		$data['recent_applications'] = $this->Student_model->get_applications(['limit' => 5]);
-		$data['recent_schools']  = $this->School_model->get_all(5);
-		$data['recent_users']    = $this->User_model->get_users(['limit' => 5]);
+		$data['recent_schools']      = $this->School_model->get_all(5);
+		$data['recent_users']        = $this->User_model->get_users(['limit' => 5]);
 
 		$this->render('superadmin/dashboard', $data);
 	}

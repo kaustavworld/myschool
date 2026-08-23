@@ -13,10 +13,12 @@ class Teacher extends MY_Controller {
 		$this->load->model('Teacher_model');
 		$this->load->model('Student_model');
 		$this->load->model('Academic_model');
+		$this->load->model('Attendance_model');
+		$this->load->model('Timetable_model');
+		$this->load->model('Notice_model');
 
 		// Get current teacher record
 		$this->teacher = $this->Teacher_model->get_by_user_id($this->current_user['id']);
-		// Fallback for super admin demo preview
 		if (!$this->teacher) {
 			$teachers = $this->Teacher_model->get_teachers();
 			if (!empty($teachers)) {
@@ -25,9 +27,6 @@ class Teacher extends MY_Controller {
 		}
 	}
 
-	/**
-	 * Teacher Home Dashboard
-	 */
 	public function index()
 	{
 		$this->dashboard();
@@ -49,12 +48,13 @@ class Teacher extends MY_Controller {
 		$data['total_subjects'] = count($data['allocations']);
 		$data['total_students'] = count($data['students']);
 
+		// Today's attendance overview & notices
+		$data['today_attendance'] = $this->Attendance_model->get_today_summary();
+		$data['notices'] = $this->Notice_model->get_active_notices_for_role('teacher', null, 4);
+
 		$this->render('teacher/dashboard', $data);
 	}
 
-	/**
-	 * Teacher's Allocated Classes & Sections
-	 */
 	public function my_classes()
 	{
 		$data['title'] = 'My Assigned Classes & Sections';
@@ -68,9 +68,6 @@ class Teacher extends MY_Controller {
 		$this->render('teacher/my_classes', $data);
 	}
 
-	/**
-	 * Students Enrolled in Teacher's Classes
-	 */
 	public function my_students()
 	{
 		$data['title'] = 'My Students';
@@ -81,5 +78,86 @@ class Teacher extends MY_Controller {
 		$data['students'] = $this->Teacher_model->get_teacher_students($teacher_id);
 
 		$this->render('teacher/my_students', $data);
+	}
+
+	/**
+	 * Take Daily Roll-Call Attendance
+	 */
+	public function attendance()
+	{
+		$data['title'] = 'Take Class Attendance';
+		$data['active_menu'] = 'teacher_attendance';
+		$data['teacher'] = $this->teacher;
+
+		$teacher_id = $this->teacher ? $this->teacher->id : 1;
+		$data['classes'] = $this->Teacher_model->get_teacher_classes($teacher_id);
+
+		$class_id   = $this->input->get('class_id', TRUE);
+		if (!$class_id && !empty($data['classes'])) {
+			$class_id = $data['classes'][0]->class_id;
+		}
+		$section_id = $this->input->get('section_id', TRUE);
+		if (!$section_id && !empty($data['classes'])) {
+			$section_id = $data['classes'][0]->section_id;
+		}
+		$date = $this->input->get('date', TRUE) ?: date('Y-m-d');
+
+		$data['class_id']   = $class_id;
+		$data['section_id'] = $section_id;
+		$data['date']       = $date;
+
+		$data['students'] = $class_id ? $this->Attendance_model->get_class_attendance_sheet($class_id, $section_id, $date) : [];
+
+		$this->render('teacher/attendance', $data);
+	}
+
+	/**
+	 * Save Attendance taken by teacher
+	 */
+	public function save_attendance()
+	{
+		$class_id   = $this->input->post('class_id', TRUE);
+		$section_id = $this->input->post('section_id', TRUE) ?: NULL;
+		$date       = $this->input->post('date', TRUE) ?: date('Y-m-d');
+		$attendance_data = $this->input->post('attendance', TRUE);
+
+		if (empty($attendance_data)) {
+			$this->session->set_flashdata('error', 'No student records were submitted.');
+			redirect('teacher/attendance?class_id=' . $class_id . '&section_id=' . $section_id . '&date=' . $date);
+		}
+
+		$user_id = isset($this->current_user['id']) ? $this->current_user['id'] : 1;
+		$this->Attendance_model->save_batch_attendance($class_id, $section_id, $date, $attendance_data, $user_id);
+
+		$this->session->set_flashdata('success', 'Attendance for ' . date('d M Y', strtotime($date)) . ' submitted successfully!');
+		redirect('teacher/attendance?class_id=' . $class_id . '&section_id=' . $section_id . '&date=' . $date);
+	}
+
+	/**
+	 * Teacher Personal Timetable ("My Schedule")
+	 */
+	public function timetable()
+	{
+		$data['title'] = 'My Teaching Timetable Schedule';
+		$data['active_menu'] = 'teacher_timetable';
+		$data['teacher'] = $this->teacher;
+
+		$teacher_id = $this->teacher ? $this->teacher->id : 1;
+		$data['timetable'] = $this->Timetable_model->get_teacher_timetable($teacher_id);
+
+		$this->render('teacher/timetable', $data);
+	}
+
+	/**
+	 * Notice Board for Teachers
+	 */
+	public function notices()
+	{
+		$data['title'] = 'Notice Board & Announcements';
+		$data['active_menu'] = 'teacher_notices';
+		$data['teacher'] = $this->teacher;
+		$data['notices'] = $this->Notice_model->get_active_notices_for_role('teacher', null, 20);
+
+		$this->render('teacher/notices', $data);
 	}
 }

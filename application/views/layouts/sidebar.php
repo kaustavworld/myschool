@@ -55,6 +55,26 @@
 						</ul>
 					</li>
 
+					<!-- Attendance Management -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['attendance', 'attendance_report'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-calendar-check"></i></div>
+							<div class="menu-title">Attendance Hub</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('attendance'); ?>"><i class='bx bx-radio-circle'></i>Daily Roll Call</a></li>
+							<li><a href="<?= site_url('attendance/report'); ?>"><i class='bx bx-radio-circle'></i>Monthly Report Matrix</a></li>
+						</ul>
+					</li>
+
+					<!-- Timetable Management -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'timetable') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('timetables'); ?>">
+							<div class="parent-icon"><i class="bx bx-calendar-week"></i></div>
+							<div class="menu-title">Timetable Schedule</div>
+						</a>
+					</li>
+
 					<!-- Academic Setup -->
 					<li class="<?= (isset($active_menu) && $active_menu == 'academic') ? 'mm-active' : ''; ?>">
 						<a href="javascript:;" class="has-arrow">
@@ -66,6 +86,14 @@
 							<li><a href="<?= site_url('academic/classes'); ?>"><i class='bx bx-radio-circle'></i>Classes & Sections</a></li>
 							<li><a href="<?= site_url('academic/subjects'); ?>"><i class='bx bx-radio-circle'></i>Subjects & Curriculum</a></li>
 						</ul>
+					</li>
+
+					<!-- Notice Board -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'notices') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('notices'); ?>">
+							<div class="parent-icon"><i class="bx bx-broadcast"></i></div>
+							<div class="menu-title">Notice Board</div>
+						</a>
 					</li>
 
 					<?php if ($role === 'super_admin'): ?>
@@ -124,16 +152,22 @@
 							<div class="menu-title">My Students</div>
 						</a>
 					</li>
-					<li>
-						<a href="javascript:;" onclick="alert('Attendance Module launches in Phase 2!')">
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_attendance') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/attendance'); ?>">
 							<div class="parent-icon"><i class='bx bx-calendar-check'></i></div>
-							<div class="menu-title">Take Attendance <span class="badge bg-light-primary text-primary ms-1">Phase 2</span></div>
+							<div class="menu-title">Take Attendance</div>
 						</a>
 					</li>
-					<li>
-						<a href="javascript:;" onclick="alert('LMS Material & Assignment Modules launch in Phase 3!')">
-							<div class="parent-icon"><i class='bx bx-cloud-upload'></i></div>
-							<div class="menu-title">LMS Materials <span class="badge bg-light-primary text-primary ms-1">Phase 3</span></div>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_timetable') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/timetable'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-week'></i></div>
+							<div class="menu-title">My Timetable</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_notices') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/notices'); ?>">
+							<div class="parent-icon"><i class='bx bx-broadcast'></i></div>
+							<div class="menu-title">Notice Board</div>
 						</a>
 					</li>
 
@@ -158,10 +192,22 @@
 							<div class="menu-title">My Subjects & Lessons</div>
 						</a>
 					</li>
-					<li>
-						<a href="javascript:;" onclick="alert('Assignments Submission launches in Phase 3!')">
-							<div class="parent-icon"><i class='bx bx-task'></i></div>
-							<div class="menu-title">Assignments <span class="badge bg-light-primary text-primary ms-1">Phase 3</span></div>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_attendance') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/attendance'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-check'></i></div>
+							<div class="menu-title">My Attendance</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_timetable') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/timetable'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-week'></i></div>
+							<div class="menu-title">Class Timetable</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_notices') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/notices'); ?>">
+							<div class="parent-icon"><i class='bx bx-broadcast'></i></div>
+							<div class="menu-title">Notice Board</div>
 						</a>
 					</li>
 
@@ -174,16 +220,22 @@
 							<div class="menu-title">Parent Dashboard</div>
 						</a>
 					</li>
-					<li class="<?= (isset($active_menu) && $active_menu == 'parent_children') ? 'mm-active' : ''; ?>">
-						<a href="<?= site_url('parent/dashboard'); ?>">
-							<div class="parent-icon"><i class='bx bx-heart'></i></div>
-							<div class="menu-title">My Children</div>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_attendance') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/attendance'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-check'></i></div>
+							<div class="menu-title">Child Attendance</div>
 						</a>
 					</li>
-					<li>
-						<a href="javascript:;" onclick="alert('Online Fee Payment launches in Phase 4!')">
-							<div class="parent-icon"><i class='bx bx-credit-card'></i></div>
-							<div class="menu-title">Fee Payments <span class="badge bg-light-primary text-primary ms-1">Phase 4</span></div>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_timetable') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/timetable'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-week'></i></div>
+							<div class="menu-title">Class Routine</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_notices') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/notices'); ?>">
+							<div class="parent-icon"><i class='bx bx-broadcast'></i></div>
+							<div class="menu-title">Notice Board</div>
 						</a>
 					</li>
 
