@@ -16,6 +16,8 @@ class Parent_portal extends MY_Controller {
 		$this->load->model('Attendance_model');
 		$this->load->model('Timetable_model');
 		$this->load->model('Notice_model');
+		$this->load->model('Lms_model');
+		$this->load->model('Exam_model');
 
 		$this->parent = $this->Parent_model->get_by_user_id($this->current_user['id']);
 		if (!$this->parent) {
@@ -76,9 +78,6 @@ class Parent_portal extends MY_Controller {
 		$this->render('parent/child_profile', $data);
 	}
 
-	/**
-	 * Child Attendance View
-	 */
 	public function attendance($child_id = NULL)
 	{
 		$data['title'] = 'Child Attendance Record';
@@ -99,9 +98,6 @@ class Parent_portal extends MY_Controller {
 		$this->render('parent/attendance', $data);
 	}
 
-	/**
-	 * Child Timetable View
-	 */
 	public function timetable($child_id = NULL)
 	{
 		$data['title'] = 'Child Class Timetable Routine';
@@ -124,9 +120,6 @@ class Parent_portal extends MY_Controller {
 		$this->render('parent/timetable', $data);
 	}
 
-	/**
-	 * Parent Notices
-	 */
 	public function notices()
 	{
 		$data['title'] = 'School Announcements for Parents';
@@ -136,5 +129,62 @@ class Parent_portal extends MY_Controller {
 		$data['notices'] = $this->Notice_model->get_active_notices_for_role('parent', null, 20);
 
 		$this->render('parent/notices', $data);
+	}
+
+	// ==================== PHASE 3 PARENT FEATURES ====================
+
+	/**
+	 * Child Assignments & Homework
+	 */
+	public function assignments($child_id = NULL)
+	{
+		$data['title'] = 'Child Homework & Assignments';
+		$data['active_menu'] = 'parent_assignments';
+		$data['parent'] = $this->parent;
+		$data['children'] = $this->children;
+
+		if (!$child_id && !empty($this->children)) {
+			$child_id = $this->children[0]->id;
+		} elseif (!$child_id) {
+			$child_id = 1;
+		}
+
+		$data['student'] = $this->Student_model->get_by_id($child_id);
+		$class_id = $data['student'] ? $data['student']->class_id : 1;
+
+		$assignments = $this->Lms_model->get_assignments(['class_id' => $class_id]);
+		foreach ($assignments as $a) {
+			$a->submission = $this->Lms_model->get_student_submission($a->id, $child_id);
+		}
+
+		$data['assignments'] = $assignments;
+
+		$this->render('parent/assignments', $data);
+	}
+
+	/**
+	 * Child Examination Results & Report Card
+	 */
+	public function results($child_id = NULL)
+	{
+		$data['title'] = 'Child Examination Report Card';
+		$data['active_menu'] = 'parent_results';
+		$data['parent'] = $this->parent;
+		$data['children'] = $this->children;
+
+		if (!$child_id && !empty($this->children)) {
+			$child_id = $this->children[0]->id;
+		} elseif (!$child_id) {
+			$child_id = 1;
+		}
+
+		$data['student'] = $this->Student_model->get_by_id($child_id);
+		$exam_id = $this->input->get('exam_id', TRUE) ?: 1;
+
+		$data['exams'] = $this->Exam_model->get_exams(['status' => 'published']);
+		$data['report'] = $this->Exam_model->get_student_report_card($exam_id, $child_id);
+		$data['attendance'] = $this->Attendance_model->get_student_monthly_report($child_id);
+
+		$this->render('parent/results', $data);
 	}
 }

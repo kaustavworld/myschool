@@ -10,10 +10,34 @@ $route['default_controller'] = 'dashboard';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
-// Role Portals
+// Admin & Operations
 $route['admin'] = 'dashboard';
 $route['admin/dashboard'] = 'dashboard';
 
+// LMS & Assessment Routes
+$route['lms/materials'] = 'lms/materials';
+$route['lms/upload_material'] = 'lms/upload_material';
+$route['lms/delete_material/(:num)'] = 'lms/delete_material/$1';
+$route['lms/assignments'] = 'lms/assignments';
+$route['lms/store_assignment'] = 'lms/store_assignment';
+$route['lms/delete_assignment/(:num)'] = 'lms/delete_assignment/$1';
+$route['lms/submissions/(:num)'] = 'lms/submissions/$1';
+$route['lms/grade_submission'] = 'lms/grade_submission';
+
+$route['quizzes'] = 'quizzes/index';
+$route['quizzes/store'] = 'quizzes/store';
+$route['quizzes/questions/(:num)'] = 'quizzes/questions/$1';
+$route['quizzes/store_question/(:num)'] = 'quizzes/store_question/$1';
+$route['quizzes/delete_question/(:num)/(:num)'] = 'quizzes/delete_question/$1/$2';
+$route['quizzes/delete/(:num)'] = 'quizzes/delete/$1';
+
+$route['exams'] = 'exams/index';
+$route['exams/store'] = 'exams/store';
+$route['exams/marks'] = 'exams/marks';
+$route['exams/save_marks'] = 'exams/save_marks';
+$route['exams/report_card/(:num)/(:num)'] = 'exams/report_card/$1/$2';
+
+// Teacher Workspace Routes
 $route['teacher'] = 'teacher/dashboard';
 $route['teacher/dashboard'] = 'teacher/dashboard';
 $route['teacher/classes'] = 'teacher/my_classes';
@@ -22,7 +46,12 @@ $route['teacher/attendance'] = 'teacher/attendance';
 $route['teacher/save_attendance'] = 'teacher/save_attendance';
 $route['teacher/timetable'] = 'teacher/timetable';
 $route['teacher/notices'] = 'teacher/notices';
+$route['teacher/materials'] = 'teacher/materials';
+$route['teacher/assignments'] = 'teacher/assignments';
+$route['teacher/quizzes'] = 'teacher/quizzes';
+$route['teacher/marks'] = 'teacher/enter_marks';
 
+// Student Portal Routes
 $route['student'] = 'student/dashboard';
 $route['student/dashboard'] = 'student/dashboard';
 $route['student/profile'] = 'student/profile';
@@ -30,7 +59,15 @@ $route['student/subjects'] = 'student/my_subjects';
 $route['student/attendance'] = 'student/attendance';
 $route['student/timetable'] = 'student/timetable';
 $route['student/notices'] = 'student/notices';
+$route['student/materials'] = 'student/materials';
+$route['student/assignments'] = 'student/assignments';
+$route['student/submit_assignment'] = 'student/submit_assignment';
+$route['student/quizzes'] = 'student/quizzes';
+$route['student/take_quiz/(:num)'] = 'student/take_quiz/$1';
+$route['student/submit_quiz/(:num)'] = 'student/submit_quiz/$1';
+$route['student/results'] = 'student/results';
 
+// Parent Portal Routes
 $route['parent'] = 'parent_portal/dashboard';
 $route['parent/dashboard'] = 'parent_portal/dashboard';
 $route['parent/child/(:num)'] = 'parent_portal/child/$1';
@@ -39,6 +76,10 @@ $route['parent/attendance/(:num)'] = 'parent_portal/attendance/$1';
 $route['parent/timetable'] = 'parent_portal/timetable';
 $route['parent/timetable/(:num)'] = 'parent_portal/timetable/$1';
 $route['parent/notices'] = 'parent_portal/notices';
+$route['parent/assignments'] = 'parent_portal/assignments';
+$route['parent/assignments/(:num)'] = 'parent_portal/assignments/$1';
+$route['parent/results'] = 'parent_portal/results';
+$route['parent/results/(:num)'] = 'parent_portal/results/$1';
 
 $route['accountant'] = 'accountant/dashboard';
 $route['accountant/dashboard'] = 'accountant/dashboard';

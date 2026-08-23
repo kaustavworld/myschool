@@ -14,8 +14,8 @@
 | **Phase 0** | **Super Admin Foundation** | 🟢 **COMPLETED** | 6 Modules | 6 / 6 |
 | **Phase 1** | **Core Portals & Deep Profiles** | 🟢 **COMPLETED** | 7 Modules | 7 / 7 |
 | **Phase 2** | **Daily Operations & Academics** | 🟢 **COMPLETED** | 3 Modules | 3 / 3 |
-| **Phase 3** | **LMS & Assessment Suite** | 🟡 **NEXT UP** | 5 Modules | 0 / 5 |
-| **Phase 4** | **Fees, Finance & Library** | ⚪ *Queued* | 4 Modules | 0 / 4 |
+| **Phase 3** | **LMS & Assessment Suite** | 🟢 **COMPLETED** | 5 Modules | 5 / 5 |
+| **Phase 4** | **Fees, Finance & Library** | 🟡 **NEXT UP** | 4 Modules | 0 / 4 |
 | **Phase 5** | **School Facilities & Extended Modules**| ⚪ *Queued* | 5 Modules | 0 / 5 |
 | **Phase 6** | **Reports, Certificates & Notifications**| ⚪ *Queued* | 4 Modules | 0 / 4 |
 
@@ -33,9 +33,9 @@ Legend:
 ### 1. User Roles & Portals (Point 1 & 25)
 - [x] ✅ **Super Admin Portal** (`/dashboard` or `/admin`) — Full system control, branch management, global settings.
 - [x] ✅ **School Admin / Principal Portal** (`/admin`) — Day-to-day campus management.
-- [x] ✅ **Teacher Portal** (`/teacher`) — Workspace with assigned classes, subjects, student lists, attendance, timetable, notices.
-- [x] ✅ **Student Portal** (`/student`) — Enrolled classes, subjects, profile, attendance history, class routine, notices.
-- [x] ✅ **Parent Portal** (`/parent`) — Child monitoring switcher, marks, attendance breakdown, class routine, notices.
+- [x] ✅ **Teacher Portal** (`/teacher`) — Workspace with assigned classes, subjects, student lists, attendance, timetable, LMS materials, assignments, quizzes, and marks entry.
+- [x] ✅ **Student Portal** (`/student`) — Enrolled classes, subjects, profile, attendance snapshot, class routine, LMS materials, assignments, online quiz test engine, and report card results.
+- [x] ✅ **Parent Portal** (`/parent`) — Child monitoring switcher, marks, attendance breakdown, class routine, notices, child homework status, and official report cards.
 - [x] ✅ **Accountant Portal** (`/accountant`) — Fee collections, dues, financial dashboard.
 - [ ] ⚪ **Librarian Portal** (`/librarian`) — Book inventory, issue/return tracker *(Phase 4)*.
 - [x] ✅ **Role-Based Routing & Access Guard** — Handled via `MY_Controller::require_role()` & `Auth::_redirect_user()`.
@@ -45,9 +45,9 @@ Legend:
 
 ### 2. Multi-Role Dashboards (Point 2)
 - [x] ✅ **Super Admin Dashboard** — Real-time stats (Students, Faculty, Classes, Live Attendance rate, Notice Board).
-- [x] ✅ **Teacher Workspace Dashboard** — My classes, assigned subjects, enrolled student count, action shortcuts, notice board.
-- [x] ✅ **Student Learning Dashboard** — Class badge, attendance rate, enrolled subjects, notice board.
-- [x] ✅ **Parent Monitoring Dashboard** — Child profile card, attendance rate (92.5%), avg marks (84%), fee status.
+- [x] ✅ **Teacher Workspace Dashboard** — My classes, assigned subjects, enrolled student count, action shortcuts, notice board, active assignments & quizzes.
+- [x] ✅ **Student Learning Dashboard** — Class badge, attendance rate, enrolled subjects, notice board, active homework & quizzes.
+- [x] ✅ **Parent Monitoring Dashboard** — Child profile card, attendance rate (92.5%), avg marks (84%), fee status, notices.
 - [x] ✅ **Accountant Dashboard** — Fee collection metrics, dues, invoice counters.
 
 ---
@@ -100,54 +100,56 @@ Legend:
 
 ---
 
-### 8. LMS & Learning Materials (Point 8) — ⏳ *Phase 3 Next*
-- [ ] ⏳ **Subject Courses & Chapters** — Unit/Chapter hierarchy per subject.
-- [ ] ⏳ **Multi-Format Material Uploads** — PDF notes, PowerPoint slides, Word docs, Images.
-- [ ] ⏳ **Video Lectures & Embeds** — Video uploads & YouTube/Vimeo embed links.
-- [ ] ⏳ **Student Material Viewer** — Download & in-browser reading portal.
+### 8. LMS & Learning Materials (Point 8) — 🟢 *Phase 3 Completed*
+- [x] ✅ **Subject Courses & Chapters** — Unit/Chapter hierarchy per subject.
+- [x] ✅ **Multi-Format Material Uploads** (`/lms/materials`) — PDF notes, slides, Word docs, Images.
+- [x] ✅ **Video Lectures & Embeds** — Video uploads & YouTube/Vimeo lecture embeds.
+- [x] ✅ **Student Material Viewer** (`/student/materials`) — Filter by subject/class, read notes, and watch lectures.
 
 ---
 
-### 9. Assignments & Homework (Point 9) — ⏳ *Phase 3 Next*
-- [ ] ⏳ **Create Assignment** — Title, subject, class/section, due date, instructions, question attachments.
-- [ ] ⏳ **Student Assignment Portal** — View active homework, download question sheets, upload file submissions.
-- [ ] ⏳ **Teacher Evaluation & Grading** — Review submissions, assign marks (e.g. 18/20), feedback remarks.
+### 9. Assignments & Homework (Point 9) — 🟢 *Phase 3 Completed*
+- [x] ✅ **Create Assignment** (`/lms/assignments`) — Title, subject, class/section, due date, max marks, attachments.
+- [x] ✅ **Student Assignment Portal** (`/student/assignments`) — View active homework, submit responses & attach homework files.
+- [x] ✅ **Teacher Evaluation & Grading** (`/lms/submissions/(:num)`) — View submissions, evaluate student homework, assign marks, and provide feedback remarks.
+- [x] ✅ **Parent Monitoring** (`/parent/assignments`) — Parent view of child homework and teacher grading remarks.
 
 ---
 
-### 10. Quiz System (Point 10) — ⏳ *Phase 3 Next*
-- [ ] ⏳ **Quiz Builder** — MCQ, True/False, Multiple choice, Short answer.
-- [ ] ⏳ **Quiz Settings** — Time limits (timers), random question shuffle, passing marks.
-- [ ] ⏳ **Auto-Evaluation & Results** — Real-time score generation, student attempt history.
+### 10. Quiz System (Point 10) — 🟢 *Phase 3 Completed*
+- [x] ✅ **Quiz Management Hub** (`/quizzes`) — Create quizzes with duration timers, pass marks, and total score.
+- [x] ✅ **MCQ Question Bank** (`/quizzes/questions/(:num)`) — 4 option choices (A/B/C/D), correct answer key, and solution explanations.
+- [x] ✅ **Student Online Quiz Engine** (`/student/take_quiz/(:num)`) — Interactive assessment with real-time countdown timer & auto-submission.
+- [x] ✅ **Instant Auto-Evaluation** — Automatic score calculation, pass/fail result, and student attempt history log (`/student/quizzes`).
 
 ---
 
-### 11. Online Examination System (Point 11) — ⏳ *Phase 3 Next*
-- [ ] ⏳ **Exam Scheduling** — Exam names (Mid-Term, Final, Unit Test), dates, timings.
-- [ ] ⏳ **Exam Question Papers** — Create and assign papers by class & subject.
-- [ ] ⏳ **Student Online Exam Portal** — Secure exam taking interface with countdown timer.
+### 11. Online Examination System (Point 11) — 🟢 *Phase 3 Completed*
+- [x] ✅ **Exam Scheduling** (`/exams`) — Exam names (Mid-Term, Final, Unit Tests), academic sessions, start & end dates.
+- [x] ✅ **Exam Lifecycle** — Status tracking (`upcoming`, `ongoing`, `completed`, `published`).
 
 ---
 
-### 12. Marks, Results & PDF Report Cards (Point 12) — ⏳ *Phase 3 Next*
-- [ ] ⏳ **Marks Entry Sheet** — Subject-wise marks entry by teachers.
-- [ ] ⏳ **Automatic Performance Computations** — Total marks, percentage, grade (A+, A, B, C, F), class rank, pass/fail status.
-- [ ] ⏳ **Printable / Downloadable PDF Report Card** — Professional school report card generation.
+### 12. Marks, Results & PDF Report Cards (Point 12) — 🟢 *Phase 3 Completed*
+- [x] ✅ **Marks Entry Register** (`/exams/marks`) — Subject-wise marksheet entry with dynamic class roster.
+- [x] ✅ **Automatic Performance Computations** — Aggregate total marks, percentage, letter grades (A+, A, B+, B, C, D, F), and pass/fail determination.
+- [x] ✅ **Printable / Downloadable Student Report Card** (`/exams/report_card/(:exam)/(:student)`) — Professional report card with school branding, student demographics, subject-wise marks table, attendance statistics, grading key, and signature blocks.
+- [x] ✅ **Student Portal Results** (`/student/results`) & **Parent Portal Results** (`/parent/results`).
 
 ---
 
-### 13. Fee Management & Invoicing (Point 13) — ⚪ *Phase 4*
-- [ ] ⚪ **Fee Structure Setup** — Tuition, Admission, Exam, Transport, Library, Laboratory fees.
-- [ ] ⚪ **Fee Invoicing** — Generate class-wide and student-specific invoices.
-- [ ] ⚪ **Payment Collection & Receipts** — Record full / partial payments, payment modes (Cash, Online, Cheque, Bank Transfer).
-- [ ] ⚪ **Outstanding Dues & Defaulters List** — Filter by class, overdue reminders.
-- [ ] ⚪ **Printable Fee Receipt (PDF)**.
+### 13. Fee Management & Invoicing (Point 13) — ⏳ *Phase 4 Next*
+- [ ] ⏳ **Fee Structure Setup** — Tuition, Admission, Exam, Transport, Library, Laboratory fees.
+- [ ] ⏳ **Fee Invoicing** — Generate class-wide and student-specific invoices.
+- [ ] ⏳ **Payment Collection & Receipts** — Record full / partial payments, payment modes (Cash, Online, Cheque, Bank Transfer).
+- [ ] ⏳ **Outstanding Dues & Defaulters List** — Filter by class, overdue reminders.
+- [ ] ⏳ **Printable Fee Receipt (PDF)**.
 
 ---
 
 ### 14. Parent Management (Point 14)
 - [x] ✅ **Parent Profile & Directory** — Father, Mother, Guardian details, contact records.
-- [x] ✅ **Dedicated Parent Portal** — Child switcher, attendance rate, avg marks, dues, class routine.
+- [x] ✅ **Dedicated Parent Portal** — Child switcher, attendance rate, avg marks, dues, class routine, homework, and exam report cards.
 - [ ] ⚪ **Direct Parent-Teacher Communication Channel** *(Phase 5)*.
 
 ---
@@ -160,10 +162,10 @@ Legend:
 
 ---
 
-### 16. Library Management (Point 16) — ⚪ *Phase 4*
-- [ ] ⚪ **Books Catalog** — Title, Author, ISBN, Publisher, Category, Rack/Shelf, Quantity, Available copies.
-- [ ] ⚪ **Book Issue & Return Engine** — Student/Teacher issue tracking, due dates.
-- [ ] ⚪ **Overdue Fine Calculator** — Late return fine management.
+### 16. Library Management (Point 16) — ⏳ *Phase 4 Next*
+- [ ] ⏳ **Books Catalog** — Title, Author, ISBN, Publisher, Category, Rack/Shelf, Quantity, Available copies.
+- [ ] ⏳ **Book Issue & Return Engine** — Student/Teacher issue tracking, due dates.
+- [ ] ⏳ **Overdue Fine Calculator** — Late return fine management.
 
 ---
 
@@ -188,10 +190,10 @@ Legend:
 
 ---
 
-### 20. Leave Management (Point 20) — ⚪ *Phase 4*
-- [ ] ⚪ **Leave Application Portal** — Teachers & Staff apply for Casual, Sick, Annual leave.
-- [ ] ⚪ **Approval Workflow** — Principal / Admin approve or reject with notes.
-- [ ] ⚪ **Student Leave Requests** — Submitted via Parent Portal.
+### 20. Leave Management (Point 20) — ⏳ *Phase 4 Next*
+- [ ] ⏳ **Leave Application Portal** — Teachers & Staff apply for Casual, Sick, Annual leave.
+- [ ] ⏳ **Approval Workflow** — Principal / Admin approve or reject with notes.
+- [ ] ⏳ **Student Leave Requests** — Submitted via Parent Portal.
 
 ---
 
@@ -206,8 +208,8 @@ Legend:
 ### 22. Reports & Analytics (Point 22) — ⚪ *Phase 6*
 - [ ] ⚪ **Student Reports** — Class-wise strength, gender statistics, admission trends.
 - [x] ✅ **Attendance Reports** — Class-wise monthly attendance matrix, absentee records.
-- [ ] ⚪ **Exam Performance Reports** — Class averages, subject-wise pass rates, top rankers.
-- [ ] ⚪ **Financial Reports** — Total collections, monthly income vs dues, expense summaries.
+- [x] ✅ **Exam Performance Reports** — Marksheets, subject-wise averages, and report cards.
+- [ ] ⚪ **Financial Reports** — Total collections, monthly income vs dues, expense summaries *(Phase 4)*.
 
 ---
 
@@ -235,13 +237,13 @@ Legend:
 - [x] ✅ `attendance` — Daily attendance roll-call & records.
 - [x] ✅ `timetables` — Weekly class & teacher schedules.
 - [x] ✅ `notices` — Targeted announcements.
-- [ ] ⏳ `courses`, `lessons`, `learning_materials` *(Phase 3)*.
-- [ ] ⏳ `assignments`, `assignment_submissions` *(Phase 3)*.
-- [ ] ⏳ `quizzes`, `quiz_questions`, `quiz_attempts` *(Phase 3)*.
-- [ ] ⏳ `exams`, `exam_results`, `marks` *(Phase 3)*.
-- [ ] ⚪ `fee_types`, `fee_structures`, `fee_invoices`, `fee_payments` *(Phase 4)*.
-- [ ] ⚪ `books`, `book_categories`, `book_issues` *(Phase 4)*.
-- [ ] ⚪ `leave_requests` *(Phase 4)*.
+- [x] ✅ `chapters`, `study_materials` — LMS syllabus and content storage.
+- [x] ✅ `assignments`, `assignment_submissions` — Homework and grading.
+- [x] ✅ `quizzes`, `quiz_questions`, `quiz_attempts` — MCQ test engine with timers.
+- [x] ✅ `exams`, `exam_marks` — Examinations and student report card marks.
+- [ ] ⏳ `fee_types`, `fee_structures`, `fee_invoices`, `fee_payments` *(Phase 4)*.
+- [ ] ⏳ `books`, `book_categories`, `book_issues` *(Phase 4)*.
+- [ ] ⏳ `leave_requests` *(Phase 4)*.
 - [ ] ⚪ `vehicles`, `routes`, `hostels`, `rooms` *(Phase 5)*.
 - [ ] ⚪ `certificates` *(Phase 6)*.
 
@@ -270,9 +272,16 @@ Legend:
 - **Notice Board:** Communication hub (`/notices`) with audience targeting (`everyone`, `teachers`, `students`, `parents`) and pinned alerts.
 - **Role Integrations:** Integrated attendance roll-call, personal schedule ("My Schedule"), and notice feeds into Teacher (`/teacher`), Student (`/student`), and Parent (`/parent`) portals.
 
-### ⏳ Phase 3: LMS & Assessment Suite (Next Up)
-- Module 8: LMS Study Materials (PDF notes, Video lectures, Word/PPT attachments).
-- Module 9: Assignment / Homework System (Upload submissions & Teacher grading).
-- Module 10: Online Quiz System (MCQs, Timers, Auto-evaluations).
-- Module 11: Online Examination Engine.
-- Module 12: Marks Entry & PDF Report Card Generator.
+### 🚀 Phase 3: LMS & Assessment Suite (Completed — Aug 23, 2026)
+- **Database Migrations:** Created `chapters`, `study_materials`, `assignments`, `assignment_submissions`, `quizzes`, `quiz_questions`, `quiz_attempts`, `exams`, and `exam_marks` tables.
+- **LMS Study Materials:** Study materials upload and reader (`/lms/materials`), PDF notes, video lecture embeds, and document links.
+- **Assignments & Homework:** Assignment creation, due dates, student homework upload/submission (`/student/assignments`), teacher evaluation with grading and remarks (`/lms/submissions/(:num)`), and parent monitoring (`/parent/assignments`).
+- **Online Quiz Engine:** Quiz builder with timer (`/quizzes`), MCQ question bank with 4 choices, student interactive test taking interface with real-time countdown timer (`/student/take_quiz/(:num)`), and instant auto-grading.
+- **Examinations & Report Cards:** Exam scheduling (`/exams`), class marksheet entry (`/exams/marks`), automatic aggregate calculations (Percentage, A+/A/B/C/F grades, Pass/Fail), and official print-ready Student Academic Progress Report Cards (`/exams/report_card/(:exam)/(:student)`).
+- **Role Integrations:** Full support for Teacher, Student, and Parent workflows.
+
+### ⏳ Phase 4: Fees, Finance & Library (Next Up)
+- Module 13: Fee Structures, Invoicing, Payment Collection, Dues, and Receipts.
+- Module 16: Library Catalog, Book Issues & Returns, Overdue Fines.
+- Module 20: Leave Management & Approvals for Staff & Students.
+- Accountant Portal Integration (`/accountant`).

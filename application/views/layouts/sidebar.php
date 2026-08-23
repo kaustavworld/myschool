@@ -75,6 +75,39 @@
 						</a>
 					</li>
 
+					<!-- LMS & Academic Materials -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['lms_materials', 'lms_assignments'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-book-open"></i></div>
+							<div class="menu-title">LMS & Curriculum</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('lms/materials'); ?>"><i class='bx bx-radio-circle'></i>Study Materials & Notes</a></li>
+							<li><a href="<?= site_url('lms/assignments'); ?>"><i class='bx bx-radio-circle'></i>Assignments & Grading</a></li>
+						</ul>
+					</li>
+
+					<!-- Online Quizzes & Tests -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'quizzes') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('quizzes'); ?>">
+							<div class="parent-icon"><i class="bx bx-help-circle"></i></div>
+							<div class="menu-title">Online Quiz Engine</div>
+						</a>
+					</li>
+
+					<!-- Examinations & Results -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['exams', 'exam_marks'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-award"></i></div>
+							<div class="menu-title">Examinations & Marks</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('exams'); ?>"><i class='bx bx-radio-circle'></i>Exam Schedules</a></li>
+							<li><a href="<?= site_url('exams/marks'); ?>"><i class='bx bx-radio-circle'></i>Enter Subject Marks</a></li>
+							<li><a href="<?= site_url('exams/report_card/1/1'); ?>"><i class='bx bx-radio-circle'></i>Sample Report Card</a></li>
+						</ul>
+					</li>
+
 					<!-- Academic Setup -->
 					<li class="<?= (isset($active_menu) && $active_menu == 'academic') ? 'mm-active' : ''; ?>">
 						<a href="javascript:;" class="has-arrow">
@@ -161,7 +194,31 @@
 					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_timetable') ? 'mm-active' : ''; ?>">
 						<a href="<?= site_url('teacher/timetable'); ?>">
 							<div class="parent-icon"><i class='bx bx-calendar-week'></i></div>
-							<div class="menu-title">My Timetable</div>
+							<div class="menu-title">My Schedule</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_materials') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/materials'); ?>">
+							<div class="parent-icon"><i class='bx bx-cloud-upload'></i></div>
+							<div class="menu-title">Upload Study Material</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_assignments') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/assignments'); ?>">
+							<div class="parent-icon"><i class='bx bx-task'></i></div>
+							<div class="menu-title">Assignments & Grading</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_quizzes') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/quizzes'); ?>">
+							<div class="parent-icon"><i class='bx bx-help-circle'></i></div>
+							<div class="menu-title">Quizzes & Tests</div>
+						</a>
+					</li>
+					<li>
+						<a href="<?= site_url('exams/marks'); ?>">
+							<div class="parent-icon"><i class='bx bx-edit'></i></div>
+							<div class="menu-title">Enter Exam Marks</div>
 						</a>
 					</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_notices') ? 'mm-active' : ''; ?>">
@@ -192,6 +249,30 @@
 							<div class="menu-title">My Subjects & Lessons</div>
 						</a>
 					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_materials') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/materials'); ?>">
+							<div class="parent-icon"><i class='bx bx-download'></i></div>
+							<div class="menu-title">Study Materials & Notes</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_assignments') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/assignments'); ?>">
+							<div class="parent-icon"><i class='bx bx-task'></i></div>
+							<div class="menu-title">Homework & Assignments</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_quizzes') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/quizzes'); ?>">
+							<div class="parent-icon"><i class='bx bx-brain'></i></div>
+							<div class="menu-title">Online Quizzes</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_results') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/results'); ?>">
+							<div class="parent-icon"><i class='bx bx-award'></i></div>
+							<div class="menu-title">Exam Results & Cards</div>
+						</a>
+					</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'student_attendance') ? 'mm-active' : ''; ?>">
 						<a href="<?= site_url('student/attendance'); ?>">
 							<div class="parent-icon"><i class='bx bx-calendar-check'></i></div>
@@ -218,6 +299,18 @@
 						<a href="<?= site_url('parent/dashboard'); ?>">
 							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
 							<div class="menu-title">Parent Dashboard</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_assignments') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/assignments'); ?>">
+							<div class="parent-icon"><i class='bx bx-task'></i></div>
+							<div class="menu-title">Child Homework</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_results') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/results'); ?>">
+							<div class="parent-icon"><i class='bx bx-award'></i></div>
+							<div class="menu-title">Exam Results & Card</div>
 						</a>
 					</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'parent_attendance') ? 'mm-active' : ''; ?>">

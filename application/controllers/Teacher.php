@@ -16,6 +16,9 @@ class Teacher extends MY_Controller {
 		$this->load->model('Attendance_model');
 		$this->load->model('Timetable_model');
 		$this->load->model('Notice_model');
+		$this->load->model('Lms_model');
+		$this->load->model('Quiz_model');
+		$this->load->model('Exam_model');
 
 		// Get current teacher record
 		$this->teacher = $this->Teacher_model->get_by_user_id($this->current_user['id']);
@@ -50,7 +53,9 @@ class Teacher extends MY_Controller {
 
 		// Today's attendance overview & notices
 		$data['today_attendance'] = $this->Attendance_model->get_today_summary();
-		$data['notices'] = $this->Notice_model->get_active_notices_for_role('teacher', null, 4);
+		$data['notices']          = $this->Notice_model->get_active_notices_for_role('teacher', null, 4);
+		$data['assignments']      = $this->Lms_model->get_assignments(['teacher_id' => $teacher_id]);
+		$data['quizzes']          = $this->Quiz_model->get_quizzes(['teacher_id' => $teacher_id]);
 
 		$this->render('teacher/dashboard', $data);
 	}
@@ -111,9 +116,6 @@ class Teacher extends MY_Controller {
 		$this->render('teacher/attendance', $data);
 	}
 
-	/**
-	 * Save Attendance taken by teacher
-	 */
 	public function save_attendance()
 	{
 		$class_id   = $this->input->post('class_id', TRUE);
@@ -134,7 +136,7 @@ class Teacher extends MY_Controller {
 	}
 
 	/**
-	 * Teacher Personal Timetable ("My Schedule")
+	 * Teacher Personal Timetable
 	 */
 	public function timetable()
 	{
@@ -149,7 +151,7 @@ class Teacher extends MY_Controller {
 	}
 
 	/**
-	 * Notice Board for Teachers
+	 * Teacher Notice Board
 	 */
 	public function notices()
 	{
@@ -159,5 +161,55 @@ class Teacher extends MY_Controller {
 		$data['notices'] = $this->Notice_model->get_active_notices_for_role('teacher', null, 20);
 
 		$this->render('teacher/notices', $data);
+	}
+
+	// ==================== PHASE 3 LMS FEATURES ====================
+
+	public function materials()
+	{
+		$data['title'] = 'Upload Study Materials & Notes';
+		$data['active_menu'] = 'teacher_materials';
+		$data['teacher'] = $this->teacher;
+
+		$data['materials'] = $this->Lms_model->get_materials();
+		$data['classes']   = $this->Academic_model->get_classes();
+		$data['subjects']  = $this->Academic_model->get_subjects();
+
+		$this->render('admin/lms/materials', $data);
+	}
+
+	public function assignments()
+	{
+		$data['title'] = 'Create & Grade Assignments';
+		$data['active_menu'] = 'teacher_assignments';
+		$data['teacher'] = $this->teacher;
+
+		$teacher_id = $this->teacher ? $this->teacher->id : 1;
+		$data['assignments'] = $this->Lms_model->get_assignments(['teacher_id' => $teacher_id]);
+		$data['classes']     = $this->Academic_model->get_classes();
+		$data['subjects']    = $this->Academic_model->get_subjects();
+		$data['teachers']    = [$this->teacher];
+
+		$this->render('admin/lms/assignments', $data);
+	}
+
+	public function quizzes()
+	{
+		$data['title'] = 'Create Quizzes & Tests';
+		$data['active_menu'] = 'teacher_quizzes';
+		$data['teacher'] = $this->teacher;
+
+		$teacher_id = $this->teacher ? $this->teacher->id : 1;
+		$data['quizzes']  = $this->Quiz_model->get_quizzes(['teacher_id' => $teacher_id]);
+		$data['classes']  = $this->Academic_model->get_classes();
+		$data['subjects'] = $this->Academic_model->get_subjects();
+		$data['teachers'] = [$this->teacher];
+
+		$this->render('admin/quizzes/index', $data);
+	}
+
+	public function enter_marks()
+	{
+		redirect('exams/marks');
 	}
 }
