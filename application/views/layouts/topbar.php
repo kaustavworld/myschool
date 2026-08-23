@@ -226,22 +226,36 @@
 							</li>
 						</ul>
 					</div>
+					<!-- Portal Switcher Dropdown in Topbar -->
+					<div class="dropdown d-none d-sm-flex">
+						<button class="btn btn-sm btn-outline-primary dropdown-toggle d-flex align-items-center px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+							<i class="bx bx-transfer-alt me-1"></i> Switch Portal
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end shadow">
+							<li class="dropdown-header text-uppercase font-12 fw-bold text-muted">Select Role Portal</li>
+							<li><a class="dropdown-item d-flex align-items-center py-2" href="<?= site_url('switch-portal/super_admin'); ?>"><i class="bx bx-shield-quarter text-primary fs-5 me-2"></i><span>Super Admin Portal</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center py-2" href="<?= site_url('switch-portal/school_admin'); ?>"><i class="bx bx-building-house text-info fs-5 me-2"></i><span>Principal Portal</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center py-2" href="<?= site_url('switch-portal/teacher'); ?>"><i class="bx bx-user-voice text-success fs-5 me-2"></i><span>Teacher Portal (Amit Roy)</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center py-2" href="<?= site_url('switch-portal/student'); ?>"><i class="bx bx-book-reader text-warning fs-5 me-2"></i><span>Student Portal (Rahul Roy)</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center py-2" href="<?= site_url('switch-portal/parent'); ?>"><i class="bx bx-heart text-danger fs-5 me-2"></i><span>Parent Portal (Subhash Roy)</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center py-2" href="<?= site_url('switch-portal/accountant'); ?>"><i class="bx bx-dollar-circle text-secondary fs-5 me-2"></i><span>Accountant Portal</span></a></li>
+						</ul>
+					</div>
+
 					<div class="user-box dropdown px-3">
 						<a class="d-flex align-items-center nav-link dropdown-toggle gap-3 dropdown-toggle-nocaret" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-							<img src="<?= base_url('assets/images/avatars/avatar-2.png'); ?>" class="user-img" alt="user avatar">
+							<img src="<?= base_url(isset($user_avatar) && !empty($user_avatar) ? $user_avatar : 'assets/images/avatars/avatar-2.png'); ?>" class="user-img" alt="user avatar">
 							<div class="user-info">
 								<p class="user-name mb-0"><?= isset($user_name) ? $user_name : 'Admin User'; ?></p>
 								<p class="designattion mb-0"><?= isset($user_role) ? $user_role : 'Administrator'; ?></p>
 							</div>
 						</a>
 						<ul class="dropdown-menu dropdown-menu-end">
-							<li><a class="dropdown-item d-flex align-items-center" href="javascript:;"><i class="bx bx-user fs-5"></i><span>Profile</span></a></li>
-							<li><a class="dropdown-item d-flex align-items-center" href="javascript:;"><i class="bx bx-cog fs-5"></i><span>Settings</span></a></li>
-							<li><a class="dropdown-item d-flex align-items-center" href="<?= site_url('dashboard'); ?>"><i class="bx bx-home-circle fs-5"></i><span>Dashboard</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center" href="<?= site_url('dashboard'); ?>"><i class="bx bx-home-circle fs-5 me-2"></i><span>Dashboard</span></a></li>
 							<li>
 								<div class="dropdown-divider mb-0"></div>
 							</li>
-							<li><a class="dropdown-item d-flex align-items-center" href="<?= site_url('auth/logout'); ?>"><i class="bx bx-log-out-circle"></i><span>Logout</span></a></li>
+							<li><a class="dropdown-item d-flex align-items-center" href="<?= site_url('auth/logout'); ?>"><i class="bx bx-log-out-circle fs-5 me-2 text-danger"></i><span class="text-danger">Logout</span></a></li>
 						</ul>
 					</div>
 				</nav>

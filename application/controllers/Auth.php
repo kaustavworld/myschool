@@ -15,13 +15,15 @@ class Auth extends CI_Controller {
 	}
 
 	/**
-	 * Admin Login
+	 * Multi-Role Login Handler
 	 */
 	public function login()
 	{
-		// If already logged in, redirect to dashboard
+		// If already logged in, redirect to respective role dashboard
 		if ($this->session->userdata('logged_in')) {
-			redirect('dashboard');
+			$user = $this->session->userdata('user');
+			$this->_redirect_user($user['role']);
+			return;
 		}
 
 		// Form validation rules
@@ -43,26 +45,92 @@ class Auth extends CI_Controller {
 					'name'      => $user->name,
 					'email'     => $user->email,
 					'role'      => $user->role,
-					'avatar'    => $user->avatar,
+					'role_id'   => $user->role_id,
+					'school_id' => $user->school_id,
+					'avatar'    => !empty($user->avatar) ? $user->avatar : 'assets/images/avatars/avatar-2.png',
 				];
 
 				$this->session->set_userdata('user', $session_data);
 				$this->session->set_userdata('logged_in', TRUE);
 
 				$this->session->set_flashdata('success', 'Welcome back, ' . $user->name . '!');
-				redirect('dashboard');
+				$this->_redirect_user($user->role);
+				return;
 			} else {
 				$this->session->set_flashdata('error', $auth['message']);
 				redirect('auth/login');
 			}
 		}
 
-		$data['title'] = 'Admin Login - My School LMS';
+		$data['title'] = 'Portal Login - My School Management & LMS';
 		$this->load->view('auth/login', $data);
 	}
 
 	/**
-	 * Admin Logout
+	 * Demo quick switch helper (for super admin / testing convenience)
+	 */
+	public function switch_role($role = 'super_admin')
+	{
+		$valid_roles = [
+			'super_admin'  => ['email' => 'admin@myschool.com', 'name' => 'Super Administrator'],
+			'school_admin' => ['email' => 'principal@myschool.com', 'name' => 'Dr. Robert Jenkins'],
+			'teacher'      => ['email' => 'teacher@myschool.com', 'name' => 'Amit Roy'],
+			'student'      => ['email' => 'student@myschool.com', 'name' => 'Rahul Roy'],
+			'parent'       => ['email' => 'parent@myschool.com', 'name' => 'Subhash Roy'],
+			'accountant'   => ['email' => 'accountant@myschool.com', 'name' => 'Rajesh Verma']
+		];
+
+		if (array_key_exists($role, $valid_roles)) {
+			$user = $this->User_model->get_by_email($valid_roles[$role]['email']);
+			if ($user) {
+				$session_data = [
+					'id'        => $user->id,
+					'name'      => $user->name,
+					'email'     => $user->email,
+					'role'      => $user->role,
+					'role_id'   => $user->role_id,
+					'school_id' => $user->school_id,
+					'avatar'    => !empty($user->avatar) ? $user->avatar : 'assets/images/avatars/avatar-2.png',
+				];
+				$this->session->set_userdata('user', $session_data);
+				$this->session->set_userdata('logged_in', TRUE);
+				$this->session->set_flashdata('success', 'Switched portal to ' . ucwords(str_replace('_', ' ', $role)) . ' (' . $user->name . ')');
+				$this->_redirect_user($role);
+				return;
+			}
+		}
+
+		redirect('dashboard');
+	}
+
+	/**
+	 * Route user to their role homepage
+	 */
+	private function _redirect_user($role)
+	{
+		switch ($role) {
+			case 'teacher':
+				redirect('teacher/dashboard');
+				break;
+			case 'student':
+				redirect('student/dashboard');
+				break;
+			case 'parent':
+				redirect('parent/dashboard');
+				break;
+			case 'accountant':
+				redirect('accountant/dashboard');
+				break;
+			case 'school_admin':
+			case 'super_admin':
+			default:
+				redirect('dashboard');
+				break;
+		}
+	}
+
+	/**
+	 * Admin / User Logout
 	 */
 	public function logout()
 	{
@@ -84,65 +152,5 @@ class Auth extends CI_Controller {
 	{
 		$data['title'] = 'Sign In';
 		$this->load->view('auth/basic_signin', $data);
-	}
-
-	public function basic_signup()
-	{
-		$data['title'] = 'Sign Up';
-		$this->load->view('auth/basic_signup', $data);
-	}
-
-	public function basic_forgot_password()
-	{
-		$data['title'] = 'Forgot Password';
-		$this->load->view('auth/basic_forgot_password', $data);
-	}
-
-	public function basic_reset_password()
-	{
-		$data['title'] = 'Reset Password';
-		$this->load->view('auth/basic_reset_password', $data);
-	}
-
-	public function cover_signup()
-	{
-		$data['title'] = 'Sign Up Cover';
-		$this->load->view('auth/cover_signup', $data);
-	}
-
-	public function cover_forgot_password()
-	{
-		$data['title'] = 'Forgot Password Cover';
-		$this->load->view('auth/cover_forgot_password', $data);
-	}
-
-	public function cover_reset_password()
-	{
-		$data['title'] = 'Reset Password Cover';
-		$this->load->view('auth/cover_reset_password', $data);
-	}
-
-	public function header_footer_signin()
-	{
-		$data['title'] = 'Sign In Header Footer';
-		$this->load->view('auth/header_footer_signin', $data);
-	}
-
-	public function header_footer_signup()
-	{
-		$data['title'] = 'Sign Up Header Footer';
-		$this->load->view('auth/header_footer_signup', $data);
-	}
-
-	public function header_footer_forgot_password()
-	{
-		$data['title'] = 'Forgot Password Header Footer';
-		$this->load->view('auth/header_footer_forgot_password', $data);
-	}
-
-	public function header_footer_reset_password()
-	{
-		$data['title'] = 'Reset Password Header Footer';
-		$this->load->view('auth/header_footer_reset_password', $data);
 	}
 }

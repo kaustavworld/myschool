@@ -12,69 +12,210 @@
 			 </div>
 			<!--navigation-->
 			<ul class="metismenu" id="menu">
-				<li class="menu-label">SUPER ADMIN PORTAL</li>
 				
-				<!-- Dashboard -->
-				<li class="<?= (isset($active_menu) && $active_menu == 'dashboard') ? 'mm-active' : ''; ?>">
-					<a href="<?= site_url('dashboard'); ?>">
-						<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
-						<div class="menu-title">Dashboard</div>
-					</a>
-				</li>
+				<?php 
+					$role = isset($role_slug) ? $role_slug : 'super_admin'; 
+				?>
 
-				<!-- Schools / Branches -->
-				<li class="<?= (isset($active_menu) && $active_menu == 'schools') ? 'mm-active' : ''; ?>">
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class="bx bx-buildings"></i></div>
-						<div class="menu-title">Schools / Branches</div>
+				<?php if ($role === 'super_admin' || $role === 'school_admin'): ?>
+					<!-- ==================== SUPER ADMIN / SCHOOL ADMIN MENU ==================== -->
+					<li class="menu-label"><?= ($role === 'super_admin') ? 'SUPER ADMIN PORTAL' : 'SCHOOL ADMIN PORTAL'; ?></li>
+					
+					<!-- Dashboard -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'dashboard') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('dashboard'); ?>">
+							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
+							<div class="menu-title">Admin Dashboard</div>
+						</a>
+					</li>
+
+					<!-- Student Management -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['students', 'admissions'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-user-pin"></i></div>
+							<div class="menu-title">Student Management</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('students'); ?>"><i class='bx bx-radio-circle'></i>Student Directory</a></li>
+							<li><a href="<?= site_url('students/create'); ?>"><i class='bx bx-radio-circle'></i>New Admission</a></li>
+							<li><a href="<?= site_url('students/applications'); ?>"><i class='bx bx-radio-circle'></i>Admission Applications</a></li>
+						</ul>
+					</li>
+
+					<!-- Teacher Management -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['teachers', 'allocations'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-user-voice"></i></div>
+							<div class="menu-title">Teacher Management</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('teachers'); ?>"><i class='bx bx-radio-circle'></i>Teacher Directory</a></li>
+							<li><a href="<?= site_url('teachers/create'); ?>"><i class='bx bx-radio-circle'></i>Add New Teacher</a></li>
+							<li><a href="<?= site_url('teachers/allocations'); ?>"><i class='bx bx-radio-circle'></i>Academic Allocations</a></li>
+						</ul>
+					</li>
+
+					<!-- Academic Setup -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'academic') ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-book-bookmark"></i></div>
+							<div class="menu-title">Academic Setup</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('academic/years'); ?>"><i class='bx bx-radio-circle'></i>Academic Sessions</a></li>
+							<li><a href="<?= site_url('academic/classes'); ?>"><i class='bx bx-radio-circle'></i>Classes & Sections</a></li>
+							<li><a href="<?= site_url('academic/subjects'); ?>"><i class='bx bx-radio-circle'></i>Subjects & Curriculum</a></li>
+						</ul>
+					</li>
+
+					<?php if ($role === 'super_admin'): ?>
+						<!-- Schools / Branches -->
+						<li class="<?= (isset($active_menu) && $active_menu == 'schools') ? 'mm-active' : ''; ?>">
+							<a href="javascript:;" class="has-arrow">
+								<div class="parent-icon"><i class="bx bx-buildings"></i></div>
+								<div class="menu-title">Schools / Branches</div>
+							</a>
+							<ul>
+								<li><a href="<?= site_url('schools'); ?>"><i class='bx bx-radio-circle'></i>All Branches</a></li>
+								<li><a href="<?= site_url('schools/create'); ?>"><i class='bx bx-radio-circle'></i>Add Branch</a></li>
+							</ul>
+						</li>
+					<?php endif; ?>
+
+					<!-- User Management -->
+					<li class="<?= (isset($active_menu) && ($active_menu == 'users' || $active_menu == 'roles')) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-group"></i></div>
+							<div class="menu-title">User Directory</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('users'); ?>"><i class='bx bx-radio-circle'></i>All Users Directory</a></li>
+							<li><a href="<?= site_url('users/create'); ?>"><i class='bx bx-radio-circle'></i>Add New User</a></li>
+							<li><a href="<?= site_url('roles'); ?>"><i class='bx bx-radio-circle'></i>Roles & Permissions</a></li>
+						</ul>
+					</li>
+
+					<!-- Global System Settings -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'settings') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('settings'); ?>">
+							<div class="parent-icon"><i class="bx bx-cog"></i></div>
+							<div class="menu-title">System Settings</div>
+						</a>
+					</li>
+
+				<?php elseif ($role === 'teacher'): ?>
+					<!-- ==================== TEACHER PORTAL MENU ==================== -->
+					<li class="menu-label">TEACHER WORKSPACE</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_dashboard') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/dashboard'); ?>">
+							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
+							<div class="menu-title">Teacher Dashboard</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_classes') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/classes'); ?>">
+							<div class="parent-icon"><i class='bx bx-door-open'></i></div>
+							<div class="menu-title">My Classes & Sections</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_students') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/students'); ?>">
+							<div class="parent-icon"><i class='bx bx-group'></i></div>
+							<div class="menu-title">My Students</div>
+						</a>
+					</li>
+					<li>
+						<a href="javascript:;" onclick="alert('Attendance Module launches in Phase 2!')">
+							<div class="parent-icon"><i class='bx bx-calendar-check'></i></div>
+							<div class="menu-title">Take Attendance <span class="badge bg-light-primary text-primary ms-1">Phase 2</span></div>
+						</a>
+					</li>
+					<li>
+						<a href="javascript:;" onclick="alert('LMS Material & Assignment Modules launch in Phase 3!')">
+							<div class="parent-icon"><i class='bx bx-cloud-upload'></i></div>
+							<div class="menu-title">LMS Materials <span class="badge bg-light-primary text-primary ms-1">Phase 3</span></div>
+						</a>
+					</li>
+
+				<?php elseif ($role === 'student'): ?>
+					<!-- ==================== STUDENT PORTAL MENU ==================== -->
+					<li class="menu-label">STUDENT PORTAL</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_dashboard') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/dashboard'); ?>">
+							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
+							<div class="menu-title">Student Dashboard</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_profile') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/profile'); ?>">
+							<div class="parent-icon"><i class='bx bx-user'></i></div>
+							<div class="menu-title">My Profile</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_subjects') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/subjects'); ?>">
+							<div class="parent-icon"><i class='bx bx-book-reader'></i></div>
+							<div class="menu-title">My Subjects & Lessons</div>
+						</a>
+					</li>
+					<li>
+						<a href="javascript:;" onclick="alert('Assignments Submission launches in Phase 3!')">
+							<div class="parent-icon"><i class='bx bx-task'></i></div>
+							<div class="menu-title">Assignments <span class="badge bg-light-primary text-primary ms-1">Phase 3</span></div>
+						</a>
+					</li>
+
+				<?php elseif ($role === 'parent'): ?>
+					<!-- ==================== PARENT PORTAL MENU ==================== -->
+					<li class="menu-label">PARENT / GUARDIAN PORTAL</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_dashboard') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/dashboard'); ?>">
+							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
+							<div class="menu-title">Parent Dashboard</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_children') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/dashboard'); ?>">
+							<div class="parent-icon"><i class='bx bx-heart'></i></div>
+							<div class="menu-title">My Children</div>
+						</a>
+					</li>
+					<li>
+						<a href="javascript:;" onclick="alert('Online Fee Payment launches in Phase 4!')">
+							<div class="parent-icon"><i class='bx bx-credit-card'></i></div>
+							<div class="menu-title">Fee Payments <span class="badge bg-light-primary text-primary ms-1">Phase 4</span></div>
+						</a>
+					</li>
+
+				<?php elseif ($role === 'accountant'): ?>
+					<!-- ==================== ACCOUNTANT PORTAL MENU ==================== -->
+					<li class="menu-label">ACCOUNTANT PORTAL</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'accountant_dashboard') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('accountant/dashboard'); ?>">
+							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
+							<div class="menu-title">Finance Dashboard</div>
+						</a>
+					</li>
+				<?php endif; ?>
+
+				<!-- ==================== ROLE SWITCHER (FOR EASY DEMO PREVIEW) ==================== -->
+				<li class="menu-label">DEMO PORTAL SWITCHER</li>
+				<li>
+					<a href="javascript:;" class="has-arrow text-primary">
+						<div class="parent-icon"><i class="bx bx-transfer-alt"></i></div>
+						<div class="menu-title">Switch Role Portal</div>
 					</a>
 					<ul>
-						<li><a href="<?= site_url('schools'); ?>"><i class='bx bx-radio-circle'></i>All Branches</a></li>
-						<li><a href="<?= site_url('schools/create'); ?>"><i class='bx bx-radio-circle'></i>Add Branch</a></li>
+						<li><a href="<?= site_url('switch-portal/super_admin'); ?>"><i class='bx bx-shield-quarter text-primary'></i> Super Admin</a></li>
+						<li><a href="<?= site_url('switch-portal/school_admin'); ?>"><i class='bx bx-building-house text-info'></i> Principal</a></li>
+						<li><a href="<?= site_url('switch-portal/teacher'); ?>"><i class='bx bx-user-voice text-success'></i> Teacher (Amit Roy)</a></li>
+						<li><a href="<?= site_url('switch-portal/student'); ?>"><i class='bx bx-book-reader text-warning'></i> Student (Rahul Roy)</a></li>
+						<li><a href="<?= site_url('switch-portal/parent'); ?>"><i class='bx bx-heart text-danger'></i> Parent (Subhash Roy)</a></li>
+						<li><a href="<?= site_url('switch-portal/accountant'); ?>"><i class='bx bx-dollar-circle text-secondary'></i> Accountant</a></li>
 					</ul>
-				</li>
-
-				<!-- Academic Setup -->
-				<li class="<?= (isset($active_menu) && $active_menu == 'academic') ? 'mm-active' : ''; ?>">
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class="bx bx-book-bookmark"></i></div>
-						<div class="menu-title">Academic Setup</div>
-					</a>
-					<ul>
-						<li><a href="<?= site_url('academic/years'); ?>"><i class='bx bx-radio-circle'></i>Academic Sessions</a></li>
-						<li><a href="<?= site_url('academic/classes'); ?>"><i class='bx bx-radio-circle'></i>Classes & Sections</a></li>
-						<li><a href="<?= site_url('academic/subjects'); ?>"><i class='bx bx-radio-circle'></i>Subjects & Curriculum</a></li>
-					</ul>
-				</li>
-
-				<!-- User Management -->
-				<li class="<?= (isset($active_menu) && ($active_menu == 'users' || $active_menu == 'roles')) ? 'mm-active' : ''; ?>">
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class="bx bx-group"></i></div>
-						<div class="menu-title">User Management</div>
-					</a>
-					<ul>
-						<li><a href="<?= site_url('users'); ?>"><i class='bx bx-radio-circle'></i>All Users Directory</a></li>
-						<li><a href="<?= site_url('users/create'); ?>"><i class='bx bx-radio-circle'></i>Add New User</a></li>
-						<li><a href="<?= site_url('users?role=school_admin'); ?>"><i class='bx bx-radio-circle'></i>School Principals</a></li>
-						<li><a href="<?= site_url('users?role=teacher'); ?>"><i class='bx bx-radio-circle'></i>Teachers</a></li>
-						<li><a href="<?= site_url('users?role=student'); ?>"><i class='bx bx-radio-circle'></i>Students</a></li>
-						<li><a href="<?= site_url('users?role=parent'); ?>"><i class='bx bx-radio-circle'></i>Parents</a></li>
-						<li><a href="<?= site_url('roles'); ?>"><i class='bx bx-radio-circle'></i>Roles & Permissions</a></li>
-					</ul>
-				</li>
-
-				<!-- Global System Settings -->
-				<li class="<?= (isset($active_menu) && $active_menu == 'settings') ? 'mm-active' : ''; ?>">
-					<a href="<?= site_url('settings'); ?>">
-						<div class="parent-icon"><i class="bx bx-cog"></i></div>
-						<div class="menu-title">System Settings</div>
-					</a>
 				</li>
 
 				<li class="menu-label">TEMPLATE UI & PREVIEWS</li>
-				
-				<!-- Converted Template Elements -->
 				<li>
 					<a href="javascript:;" class="has-arrow">
 						<div class="parent-icon"><i class="bx bx-layer"></i></div>
