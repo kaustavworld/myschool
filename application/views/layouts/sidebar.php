@@ -29,6 +29,19 @@
 						</a>
 					</li>
 
+					<!-- Academic Setup -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'academic') ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-book-bookmark"></i></div>
+							<div class="menu-title">Academic Setup</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('academic/years'); ?>"><i class='bx bx-radio-circle'></i>Academic Sessions</a></li>
+							<li><a href="<?= site_url('academic/classes'); ?>"><i class='bx bx-radio-circle'></i>Classes & Sections</a></li>
+							<li><a href="<?= site_url('academic/subjects'); ?>"><i class='bx bx-radio-circle'></i>Subjects & Curriculum</a></li>
+						</ul>
+					</li>
+
 					<!-- Student Management -->
 					<li class="<?= (isset($active_menu) && in_array($active_menu, ['students', 'admissions'])) ? 'mm-active' : ''; ?>">
 						<a href="javascript:;" class="has-arrow">
@@ -197,19 +210,6 @@
 							<li><a href="<?= site_url('exams'); ?>"><i class='bx bx-radio-circle'></i>Exam Schedules</a></li>
 							<li><a href="<?= site_url('exams/marks'); ?>"><i class='bx bx-radio-circle'></i>Enter Subject Marks</a></li>
 							<li><a href="<?= site_url('exams/report_card/1/1'); ?>"><i class='bx bx-radio-circle'></i>Sample Report Card</a></li>
-						</ul>
-					</li>
-
-					<!-- Academic Setup -->
-					<li class="<?= (isset($active_menu) && $active_menu == 'academic') ? 'mm-active' : ''; ?>">
-						<a href="javascript:;" class="has-arrow">
-							<div class="parent-icon"><i class="bx bx-book-bookmark"></i></div>
-							<div class="menu-title">Academic Setup</div>
-						</a>
-						<ul>
-							<li><a href="<?= site_url('academic/years'); ?>"><i class='bx bx-radio-circle'></i>Academic Sessions</a></li>
-							<li><a href="<?= site_url('academic/classes'); ?>"><i class='bx bx-radio-circle'></i>Classes & Sections</a></li>
-							<li><a href="<?= site_url('academic/subjects'); ?>"><i class='bx bx-radio-circle'></i>Subjects & Curriculum</a></li>
 						</ul>
 					</li>
 
@@ -542,25 +542,6 @@
 						<li><a href="<?= site_url('switch-portal/parent'); ?>"><i class='bx bx-heart text-danger'></i> Parent (Subhash Roy)</a></li>
 						<li><a href="<?= site_url('switch-portal/accountant'); ?>"><i class='bx bx-dollar-circle text-secondary'></i> Accountant</a></li>
 					</ul>
-				</li>
-
-				<li class="menu-label">TEMPLATE UI & PREVIEWS</li>
-				<li>
-					<a href="javascript:;" class="has-arrow">
-						<div class="parent-icon"><i class="bx bx-layer"></i></div>
-						<div class="menu-title">UI Components</div>
-					</a>
-					<ul>
-						<li><a href="<?= site_url('components/alerts'); ?>"><i class='bx bx-radio-circle'></i>Alerts</a></li>
-						<li><a href="<?= site_url('components/buttons'); ?>"><i class='bx bx-radio-circle'></i>Buttons</a></li>
-						<li><a href="<?= site_url('components/cards'); ?>"><i class='bx bx-radio-circle'></i>Cards</a></li>
-						<li><a href="<?= site_url('components/modals'); ?>"><i class='bx bx-radio-circle'></i>Modals</a></li>
-						<li><a href="<?= site_url('forms/elements'); ?>"><i class='bx bx-radio-circle'></i>Forms</a></li>
-						<li><a href="<?= site_url('tables/datatable'); ?>"><i class='bx bx-radio-circle'></i>Data Tables</a></li>
-						<li><a href="<?= site_url('charts/apex_chart'); ?>"><i class='bx bx-radio-circle'></i>Charts</a></li>
-					</ul>
-				</li>
-
 				<!-- Sign Out -->
 				<li>
 					<a href="<?= site_url('auth/logout'); ?>">
