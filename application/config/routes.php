@@ -62,6 +62,54 @@ $route['leaves/apply'] = 'leaves/apply';
 $route['leaves/submit_apply'] = 'leaves/submit_apply';
 $route['leaves/action'] = 'leaves/action';
 
+// Transport Management Routes (Phase 5)
+$route['transport'] = 'transport/index';
+$route['transport/store_vehicle'] = 'transport/store_vehicle';
+$route['transport/delete_vehicle/(:num)'] = 'transport/delete_vehicle/$1';
+$route['transport/routes'] = 'transport/routes';
+$route['transport/store_route'] = 'transport/store_route';
+$route['transport/delete_route/(:num)'] = 'transport/delete_route/$1';
+$route['transport/allocations'] = 'transport/allocations';
+$route['transport/allocate'] = 'transport/allocate';
+$route['transport/deallocate/(:num)'] = 'transport/deallocate/$1';
+
+// Hostel Management Routes (Phase 5)
+$route['hostel'] = 'hostel/index';
+$route['hostel/store_hostel'] = 'hostel/store_hostel';
+$route['hostel/delete_hostel/(:num)'] = 'hostel/delete_hostel/$1';
+$route['hostel/rooms'] = 'hostel/rooms';
+$route['hostel/rooms/(:num)'] = 'hostel/rooms/$1';
+$route['hostel/store_room'] = 'hostel/store_room';
+$route['hostel/delete_room/(:num)'] = 'hostel/delete_room/$1';
+$route['hostel/allocations'] = 'hostel/allocations';
+$route['hostel/allocate'] = 'hostel/allocate';
+$route['hostel/vacate/(:num)'] = 'hostel/vacate/$1';
+
+// Staff & HR Management Routes (Phase 5)
+$route['staff'] = 'staff/index';
+$route['staff/store'] = 'staff/store';
+$route['staff/delete/(:num)'] = 'staff/delete/$1';
+$route['staff/departments'] = 'staff/departments';
+$route['staff/store_department'] = 'staff/store_department';
+$route['staff/store_designation'] = 'staff/store_designation';
+
+// Certificates Management Routes (Phase 6)
+$route['certificates'] = 'certificates/index';
+$route['certificates/generate'] = 'certificates/generate';
+$route['certificates/view_certificate/(:num)'] = 'certificates/view_certificate/$1';
+$route['certificates/delete/(:num)'] = 'certificates/delete/$1';
+
+// Reports & Analytics Routes (Phase 6)
+$route['reports'] = 'reports/index';
+$route['reports/students'] = 'reports/students';
+$route['reports/finance'] = 'reports/finance';
+
+// Notification Center Routes (Phase 6)
+$route['notifications'] = 'notifications/index';
+$route['notifications/send'] = 'notifications/send';
+$route['notifications/mark_read/(:num)'] = 'notifications/mark_read/$1';
+$route['notifications/mark_all_read'] = 'notifications/mark_all_read';
+
 // Teacher Workspace Routes
 $route['teacher'] = 'teacher/dashboard';
 $route['teacher/dashboard'] = 'teacher/dashboard';

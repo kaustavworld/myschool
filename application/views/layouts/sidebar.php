@@ -55,6 +55,18 @@
 						</ul>
 					</li>
 
+					<!-- Non-Teaching Staff & HR (Phase 5) -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['staff_directory', 'staff_departments'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-id-card"></i></div>
+							<div class="menu-title">Staff & HR</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('staff'); ?>"><i class='bx bx-radio-circle'></i>Staff Directory</a></li>
+							<li><a href="<?= site_url('staff/departments'); ?>"><i class='bx bx-radio-circle'></i>Departments & Designations</a></li>
+						</ul>
+					</li>
+
 					<!-- Attendance Management -->
 					<li class="<?= (isset($active_menu) && in_array($active_menu, ['attendance', 'attendance_report'])) ? 'mm-active' : ''; ?>">
 						<a href="javascript:;" class="has-arrow">
@@ -88,6 +100,32 @@
 						</ul>
 					</li>
 
+					<!-- Transport Fleet (Phase 5) -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['transport_vehicles', 'transport_routes', 'transport_allocations'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-bus"></i></div>
+							<div class="menu-title">Transport Fleet</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('transport'); ?>"><i class='bx bx-radio-circle'></i>Vehicles & Drivers</a></li>
+							<li><a href="<?= site_url('transport/routes'); ?>"><i class='bx bx-radio-circle'></i>Routes & Schedules</a></li>
+							<li><a href="<?= site_url('transport/allocations'); ?>"><i class='bx bx-radio-circle'></i>Student Allocations</a></li>
+						</ul>
+					</li>
+
+					<!-- Hostel Management (Phase 5) -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['hostel_list', 'hostel_rooms', 'hostel_allocations'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-building-house"></i></div>
+							<div class="menu-title">Hostel & Dorms</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('hostel'); ?>"><i class='bx bx-radio-circle'></i>Hostel Buildings</a></li>
+							<li><a href="<?= site_url('hostel/rooms'); ?>"><i class='bx bx-radio-circle'></i>Rooms & Beds</a></li>
+							<li><a href="<?= site_url('hostel/allocations'); ?>"><i class='bx bx-radio-circle'></i>Resident Allocations</a></li>
+						</ul>
+					</li>
+
 					<!-- Library Management -->
 					<li class="<?= (isset($active_menu) && in_array($active_menu, ['library_books', 'library_issues'])) ? 'mm-active' : ''; ?>">
 						<a href="javascript:;" class="has-arrow">
@@ -106,6 +144,27 @@
 							<div class="parent-icon"><i class="bx bx-calendar-x"></i></div>
 							<div class="menu-title">Leave Requests</div>
 						</a>
+					</li>
+
+					<!-- Certificate Generation (Phase 6) -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'certificates') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('certificates'); ?>">
+							<div class="parent-icon"><i class="bx bx-certification"></i></div>
+							<div class="menu-title">Certificates & TC</div>
+						</a>
+					</li>
+
+					<!-- Executive Reports & Analytics (Phase 6) -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['reports', 'reports_students', 'reports_finance'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-line-chart"></i></div>
+							<div class="menu-title">Reports & Analytics</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('reports'); ?>"><i class='bx bx-radio-circle'></i>Executive Analytics Hub</a></li>
+							<li><a href="<?= site_url('reports/students'); ?>"><i class='bx bx-radio-circle'></i>Student Demographics</a></li>
+							<li><a href="<?= site_url('reports/finance'); ?>"><i class='bx bx-radio-circle'></i>Financial Summary</a></li>
+						</ul>
 					</li>
 
 					<!-- LMS & Academic Materials -->
@@ -159,6 +218,14 @@
 						<a href="<?= site_url('notices'); ?>">
 							<div class="parent-icon"><i class="bx bx-broadcast"></i></div>
 							<div class="menu-title">Notice Board</div>
+						</a>
+					</li>
+
+					<!-- Notification Center (Phase 6) -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'notifications') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('notifications'); ?>">
+							<div class="parent-icon"><i class="bx bx-bell"></i></div>
+							<div class="menu-title">Notification Center</div>
 						</a>
 					</li>
 
@@ -272,6 +339,12 @@
 							<div class="menu-title">Notice Board</div>
 						</a>
 					</li>
+					<li>
+						<a href="<?= site_url('notifications'); ?>">
+							<div class="parent-icon"><i class='bx bx-bell'></i></div>
+							<div class="menu-title">Notifications</div>
+						</a>
+					</li>
 
 				<?php elseif ($role === 'student'): ?>
 					<!-- ==================== STUDENT PORTAL MENU ==================== -->
@@ -354,6 +427,12 @@
 							<div class="menu-title">Notice Board</div>
 						</a>
 					</li>
+					<li>
+						<a href="<?= site_url('notifications'); ?>">
+							<div class="parent-icon"><i class='bx bx-bell'></i></div>
+							<div class="menu-title">Notifications</div>
+						</a>
+					</li>
 
 				<?php elseif ($role === 'parent'): ?>
 					<!-- ==================== PARENT / GUARDIAN PORTAL MENU ==================== -->
@@ -406,6 +485,12 @@
 							<div class="menu-title">Notice Board</div>
 						</a>
 					</li>
+					<li>
+						<a href="<?= site_url('notifications'); ?>">
+							<div class="parent-icon"><i class='bx bx-bell'></i></div>
+							<div class="menu-title">Notifications</div>
+						</a>
+					</li>
 
 				<?php elseif ($role === 'accountant'): ?>
 					<!-- ==================== ACCOUNTANT PORTAL MENU ==================== -->
@@ -432,6 +517,12 @@
 						<a href="<?= site_url('fees/defaulters'); ?>">
 							<div class="parent-icon"><i class='bx bx-error-circle'></i></div>
 							<div class="menu-title">Defaulters List</div>
+						</a>
+					</li>
+					<li>
+						<a href="<?= site_url('reports/finance'); ?>">
+							<div class="parent-icon"><i class='bx bx-line-chart'></i></div>
+							<div class="menu-title">Financial Reports</div>
 						</a>
 					</li>
 				<?php endif; ?>
