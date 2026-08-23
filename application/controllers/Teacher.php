@@ -212,4 +212,34 @@ class Teacher extends MY_Controller {
 	{
 		redirect('exams/marks');
 	}
+
+	// ==================== PHASE 4 LEAVES & LIBRARY ====================
+
+	public function leaves()
+	{
+		$this->load->model('Leave_model');
+		$data['title'] = 'My Leave Requests & Balance';
+		$data['active_menu'] = 'teacher_leaves';
+		$data['teacher'] = $this->teacher;
+
+		$teacher_id = $this->teacher ? $this->teacher->id : 1;
+		$data['requests']    = $this->Leave_model->get_leave_requests(['teacher_id' => $teacher_id]);
+		$data['leave_types'] = $this->Leave_model->get_leave_types();
+
+		$this->render('teacher/leaves', $data);
+	}
+
+	public function library()
+	{
+		$this->load->model('Library_model');
+		$data['title'] = 'Faculty Library & Borrowed Books';
+		$data['active_menu'] = 'teacher_library';
+		$data['teacher'] = $this->teacher;
+
+		$teacher_id = $this->teacher ? $this->teacher->id : 1;
+		$data['issues'] = $this->Library_model->get_issues(['teacher_id' => $teacher_id]);
+		$data['books']  = $this->Library_model->get_books();
+
+		$this->render('teacher/library', $data);
+	}
 }

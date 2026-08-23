@@ -15,8 +15,8 @@
 | **Phase 1** | **Core Portals & Deep Profiles** | 🟢 **COMPLETED** | 7 Modules | 7 / 7 |
 | **Phase 2** | **Daily Operations & Academics** | 🟢 **COMPLETED** | 3 Modules | 3 / 3 |
 | **Phase 3** | **LMS & Assessment Suite** | 🟢 **COMPLETED** | 5 Modules | 5 / 5 |
-| **Phase 4** | **Fees, Finance & Library** | 🟡 **NEXT UP** | 4 Modules | 0 / 4 |
-| **Phase 5** | **School Facilities & Extended Modules**| ⚪ *Queued* | 5 Modules | 0 / 5 |
+| **Phase 4** | **Fees, Finance & Library** | 🟢 **COMPLETED** | 4 Modules | 4 / 4 |
+| **Phase 5** | **School Facilities & Extended Modules**| 🟡 **NEXT UP** | 5 Modules | 0 / 5 |
 | **Phase 6** | **Reports, Certificates & Notifications**| ⚪ *Queued* | 4 Modules | 0 / 4 |
 
 ---
@@ -33,11 +33,10 @@ Legend:
 ### 1. User Roles & Portals (Point 1 & 25)
 - [x] ✅ **Super Admin Portal** (`/dashboard` or `/admin`) — Full system control, branch management, global settings.
 - [x] ✅ **School Admin / Principal Portal** (`/admin`) — Day-to-day campus management.
-- [x] ✅ **Teacher Portal** (`/teacher`) — Workspace with assigned classes, subjects, student lists, attendance, timetable, LMS materials, assignments, quizzes, and marks entry.
-- [x] ✅ **Student Portal** (`/student`) — Enrolled classes, subjects, profile, attendance snapshot, class routine, LMS materials, assignments, online quiz test engine, and report card results.
-- [x] ✅ **Parent Portal** (`/parent`) — Child monitoring switcher, marks, attendance breakdown, class routine, notices, child homework status, and official report cards.
-- [x] ✅ **Accountant Portal** (`/accountant`) — Fee collections, dues, financial dashboard.
-- [ ] ⚪ **Librarian Portal** (`/librarian`) — Book inventory, issue/return tracker *(Phase 4)*.
+- [x] ✅ **Teacher Portal** (`/teacher`) — Workspace with assigned classes, subjects, student lists, attendance, timetable, LMS materials, assignments, quizzes, marks entry, leaves, and library reference.
+- [x] ✅ **Student Portal** (`/student`) — Enrolled classes, subjects, profile, attendance snapshot, class routine, LMS materials, assignments, online quiz test engine, report card results, fee invoices, borrowed library books, and leave applications.
+- [x] ✅ **Parent Portal** (`/parent`) — Child monitoring switcher, marks, attendance breakdown, class routine, notices, child homework status, official report cards, fee dues, and child leave applications.
+- [x] ✅ **Accountant Portal** (`/accountant`) — Real-time financial dashboard, fee invoicing, fast payment collection desk, and dues management.
 - [x] ✅ **Role-Based Routing & Access Guard** — Handled via `MY_Controller::require_role()` & `Auth::_redirect_user()`.
 - [x] ✅ **Interactive Demo Role Switcher** — Quick switch between all 6 portals from topbar & sidebar.
 
@@ -48,7 +47,7 @@ Legend:
 - [x] ✅ **Teacher Workspace Dashboard** — My classes, assigned subjects, enrolled student count, action shortcuts, notice board, active assignments & quizzes.
 - [x] ✅ **Student Learning Dashboard** — Class badge, attendance rate, enrolled subjects, notice board, active homework & quizzes.
 - [x] ✅ **Parent Monitoring Dashboard** — Child profile card, attendance rate (92.5%), avg marks (84%), fee status, notices.
-- [x] ✅ **Accountant Dashboard** — Fee collection metrics, dues, invoice counters.
+- [x] ✅ **Accountant Dashboard** — Live collection metrics (₹8.5L+ MTD), dues (₹1.2L+), invoices counters, and transaction log.
 
 ---
 
@@ -138,18 +137,19 @@ Legend:
 
 ---
 
-### 13. Fee Management & Invoicing (Point 13) — ⏳ *Phase 4 Next*
-- [ ] ⏳ **Fee Structure Setup** — Tuition, Admission, Exam, Transport, Library, Laboratory fees.
-- [ ] ⏳ **Fee Invoicing** — Generate class-wide and student-specific invoices.
-- [ ] ⏳ **Payment Collection & Receipts** — Record full / partial payments, payment modes (Cash, Online, Cheque, Bank Transfer).
-- [ ] ⏳ **Outstanding Dues & Defaulters List** — Filter by class, overdue reminders.
-- [ ] ⏳ **Printable Fee Receipt (PDF)**.
+### 13. Fee Management & Invoicing (Point 13) — 🟢 *Phase 4 Completed*
+- [x] ✅ **Fee Structures & Heads** (`/fees/structures`) — Tuition, Admission, Exam, Transport, Lab, and Library fee categories by class.
+- [x] ✅ **Student Invoicing Engine** (`/fees`) — Invoice generation (`INV-2026-XXXX`) with due dates, discounts, and late fines.
+- [x] ✅ **Payment Collection Desk** — Fast payments modal (Cash, Online UPI/NetBanking, Cards, Cheque) and automatic balance reconciliation.
+- [x] ✅ **Print-Ready Payment Receipt** (`/fees/receipt/(:num)`) — Official receipt (`REC-2026-XXXX`) with institutional header, payment breakdown, receiver name, and seal.
+- [x] ✅ **Outstanding Dues & Defaulters List** (`/fees/defaulters`) — Overdue tracker and unpaid balance accounts.
+- [x] ✅ **Student & Parent Fee Portals** (`/student/fees` & `/parent/fees`).
 
 ---
 
 ### 14. Parent Management (Point 14)
 - [x] ✅ **Parent Profile & Directory** — Father, Mother, Guardian details, contact records.
-- [x] ✅ **Dedicated Parent Portal** — Child switcher, attendance rate, avg marks, dues, class routine, homework, and exam report cards.
+- [x] ✅ **Dedicated Parent Portal** — Child switcher, attendance rate, avg marks, dues, class routine, homework, exam report cards, and leave applications.
 - [ ] ⚪ **Direct Parent-Teacher Communication Channel** *(Phase 5)*.
 
 ---
@@ -162,38 +162,40 @@ Legend:
 
 ---
 
-### 16. Library Management (Point 16) — ⏳ *Phase 4 Next*
-- [ ] ⏳ **Books Catalog** — Title, Author, ISBN, Publisher, Category, Rack/Shelf, Quantity, Available copies.
-- [ ] ⏳ **Book Issue & Return Engine** — Student/Teacher issue tracking, due dates.
-- [ ] ⏳ **Overdue Fine Calculator** — Late return fine management.
+### 16. Library Management (Point 16) — 🟢 *Phase 4 Completed*
+- [x] ✅ **Books Catalog & Inventory** (`/library`) — Title, Author, ISBN, Publisher, Category, Rack/Shelf, Total Quantity, Available Copies, and Price.
+- [x] ✅ **Book Lending & Return Engine** (`/library/issues`) — Issue books to Students or Faculty Teachers with return due dates.
+- [x] ✅ **Book Return & Overdue Fine Calculator** — Instant return check-in with overdue fine computation and automatic inventory restocking.
+- [x] ✅ **Student & Teacher Library Portals** (`/student/library` & `/teacher/library`).
 
 ---
 
-### 17. Transport Management (Point 17) — ⚪ *Phase 5*
-- [ ] ⚪ **Vehicles & Drivers** — Vehicle number, capacity, driver license & contact.
-- [ ] ⚪ **Routes & Stops** — Route stops, pickup timings, fare structure.
-- [ ] ⚪ **Student Transport Allocation** — Assign students to routes.
+### 17. Transport Management (Point 17) — ⏳ *Phase 5 Next*
+- [ ] ⏳ **Vehicles & Drivers** — Vehicle number, capacity, driver license & contact.
+- [ ] ⏳ **Routes & Stops** — Route stops, pickup timings, fare structure.
+- [ ] ⏳ **Student Transport Allocation** — Assign students to routes.
 
 ---
 
-### 18. Hostel Management (Hostel) — ⚪ *Phase 5*
-- [ ] ⚪ **Hostels & Buildings** — Boys hostel, Girls hostel.
-- [ ] ⚪ **Room & Bed Allocations** — Room capacity, bed assignments.
-- [ ] ⚪ **Hostel Fee & Warden Records**.
+### 18. Hostel Management (Hostel) — ⏳ *Phase 5 Next*
+- [ ] ⏳ **Hostels & Buildings** — Boys hostel, Girls hostel.
+- [ ] ⏳ **Room & Bed Allocations** — Room capacity, bed assignments.
+- [ ] ⏳ **Hostel Fee & Warden Records**.
 
 ---
 
-### 19. HR & Staff Management (Point 19) — ⚪ *Phase 5*
-- [ ] ⚪ **Non-Teaching Staff Directory** — Accountants, Librarians, Admin Staff, Security.
-- [ ] ⚪ **Departments & Designations**.
-- [ ] ⚪ **Staff Payroll & Salary Slips** *(Future)*.
+### 19. HR & Staff Management (Point 19) — ⏳ *Phase 5 Next*
+- [ ] ⏳ **Non-Teaching Staff Directory** — Accountants, Librarians, Admin Staff, Security.
+- [ ] ⏳ **Departments & Designations**.
+- [ ] ⏳ **Staff Attendance & Profile Manager**.
 
 ---
 
-### 20. Leave Management (Point 20) — ⏳ *Phase 4 Next*
-- [ ] ⏳ **Leave Application Portal** — Teachers & Staff apply for Casual, Sick, Annual leave.
-- [ ] ⏳ **Approval Workflow** — Principal / Admin approve or reject with notes.
-- [ ] ⏳ **Student Leave Requests** — Submitted via Parent Portal.
+### 20. Leave Management (Point 20) — 🟢 *Phase 4 Completed*
+- [x] ✅ **Leave Application Portal** (`/leaves/apply`) — Teachers, Staff, and Students apply for Casual, Sick, Medical, and Emergency leaves.
+- [x] ✅ **Principal / Admin Approval Workflow** (`/leaves`) — Approve or reject with administrator notes.
+- [x] ✅ **Parent Portal Child Leave Requests** (`/parent/leaves`).
+- [x] ✅ **Teacher & Student Leave History** (`/teacher/leaves` & `/student/leaves`).
 
 ---
 
@@ -209,7 +211,7 @@ Legend:
 - [ ] ⚪ **Student Reports** — Class-wise strength, gender statistics, admission trends.
 - [x] ✅ **Attendance Reports** — Class-wise monthly attendance matrix, absentee records.
 - [x] ✅ **Exam Performance Reports** — Marksheets, subject-wise averages, and report cards.
-- [ ] ⚪ **Financial Reports** — Total collections, monthly income vs dues, expense summaries *(Phase 4)*.
+- [x] ✅ **Financial Reports** — Total collections, monthly income vs dues, fee defaulters.
 
 ---
 
@@ -241,10 +243,12 @@ Legend:
 - [x] ✅ `assignments`, `assignment_submissions` — Homework and grading.
 - [x] ✅ `quizzes`, `quiz_questions`, `quiz_attempts` — MCQ test engine with timers.
 - [x] ✅ `exams`, `exam_marks` — Examinations and student report card marks.
-- [ ] ⏳ `fee_types`, `fee_structures`, `fee_invoices`, `fee_payments` *(Phase 4)*.
-- [ ] ⏳ `books`, `book_categories`, `book_issues` *(Phase 4)*.
-- [ ] ⏳ `leave_requests` *(Phase 4)*.
-- [ ] ⚪ `vehicles`, `routes`, `hostels`, `rooms` *(Phase 5)*.
+- [x] ✅ `fee_types`, `fee_structures`, `fee_invoices`, `fee_payments` — Comprehensive finance engine.
+- [x] ✅ `book_categories`, `books`, `book_issues` — Library catalog & circulation.
+- [x] ✅ `leave_types`, `leave_requests` — Staff & student leave management.
+- [ ] ⏳ `vehicles`, `routes`, `transport_allocations` *(Phase 5)*.
+- [ ] ⏳ `hostels`, `rooms`, `hostel_allocations` *(Phase 5)*.
+- [ ] ⏳ `staff` *(Phase 5)*.
 - [ ] ⚪ `certificates` *(Phase 6)*.
 
 ---
@@ -278,10 +282,16 @@ Legend:
 - **Assignments & Homework:** Assignment creation, due dates, student homework upload/submission (`/student/assignments`), teacher evaluation with grading and remarks (`/lms/submissions/(:num)`), and parent monitoring (`/parent/assignments`).
 - **Online Quiz Engine:** Quiz builder with timer (`/quizzes`), MCQ question bank with 4 choices, student interactive test taking interface with real-time countdown timer (`/student/take_quiz/(:num)`), and instant auto-grading.
 - **Examinations & Report Cards:** Exam scheduling (`/exams`), class marksheet entry (`/exams/marks`), automatic aggregate calculations (Percentage, A+/A/B/C/F grades, Pass/Fail), and official print-ready Student Academic Progress Report Cards (`/exams/report_card/(:exam)/(:student)`).
-- **Role Integrations:** Full support for Teacher, Student, and Parent workflows.
 
-### ⏳ Phase 4: Fees, Finance & Library (Next Up)
-- Module 13: Fee Structures, Invoicing, Payment Collection, Dues, and Receipts.
-- Module 16: Library Catalog, Book Issues & Returns, Overdue Fines.
-- Module 20: Leave Management & Approvals for Staff & Students.
-- Accountant Portal Integration (`/accountant`).
+### 🚀 Phase 4: Fees, Finance & Library (Completed — Aug 23, 2026)
+- **Database Migrations:** Created `fee_types`, `fee_structures`, `fee_invoices`, `fee_payments`, `book_categories`, `books`, `book_issues`, `leave_types`, and `leave_requests` tables.
+- **Fee Management & Invoicing:** Fee structures by class, student invoicing (`INV-2026-XXXX`), cash desk payment collections, printable fee receipts (`REC-2026-XXXX`), and overdue dues defaulters tracker (`/fees/defaulters`).
+- **Accountant Workspace:** Upgraded `/accountant/dashboard` with financial KPIs (Total Invoiced, Total Collected, Total Dues, Collection Rate), quick payment collection desk, and transaction logs.
+- **Library Management:** Books catalog (`/library`) with ISBN/author/rack indexing, book lending and returns with late return fine calculator (`/library/issues`).
+- **Leave Management:** Staff & student leave application form with Principal/Admin approval workflow (`/leaves`).
+- **Role Integrations:** Student & Parent fee dues/receipts and borrowed books portals.
+
+### ⏳ Phase 5: School Facilities & Extended Modules (Next Up)
+- Module 17: Transport Management (Vehicles, Drivers, Routes, Pickup Stops & Student Allocations).
+- Module 18: Hostel Management (Buildings, Room & Bed Allocations, Hostel Fees).
+- Module 19: HR & Staff Management (Non-teaching staff directory, Departments, Designations).

@@ -75,6 +75,39 @@
 						</a>
 					</li>
 
+					<!-- Fee Management & Invoicing -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['fee_invoices', 'fee_structures', 'fee_defaulters'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-credit-card"></i></div>
+							<div class="menu-title">Fee & Accounts</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('fees'); ?>"><i class='bx bx-radio-circle'></i>Invoices & Collections</a></li>
+							<li><a href="<?= site_url('fees/structures'); ?>"><i class='bx bx-radio-circle'></i>Fee Structures</a></li>
+							<li><a href="<?= site_url('fees/defaulters'); ?>"><i class='bx bx-radio-circle'></i>Dues & Defaulters</a></li>
+						</ul>
+					</li>
+
+					<!-- Library Management -->
+					<li class="<?= (isset($active_menu) && in_array($active_menu, ['library_books', 'library_issues'])) ? 'mm-active' : ''; ?>">
+						<a href="javascript:;" class="has-arrow">
+							<div class="parent-icon"><i class="bx bx-library"></i></div>
+							<div class="menu-title">Library Management</div>
+						</a>
+						<ul>
+							<li><a href="<?= site_url('library'); ?>"><i class='bx bx-radio-circle'></i>Books Catalog</a></li>
+							<li><a href="<?= site_url('library/issues'); ?>"><i class='bx bx-radio-circle'></i>Issue & Return Log</a></li>
+						</ul>
+					</li>
+
+					<!-- Leave Management -->
+					<li class="<?= (isset($active_menu) && $active_menu == 'leave_requests') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('leaves'); ?>">
+							<div class="parent-icon"><i class="bx bx-calendar-x"></i></div>
+							<div class="menu-title">Leave Requests</div>
+						</a>
+					</li>
+
 					<!-- LMS & Academic Materials -->
 					<li class="<?= (isset($active_menu) && in_array($active_menu, ['lms_materials', 'lms_assignments'])) ? 'mm-active' : ''; ?>">
 						<a href="javascript:;" class="has-arrow">
@@ -221,6 +254,18 @@
 							<div class="menu-title">Enter Exam Marks</div>
 						</a>
 					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_library') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/library'); ?>">
+							<div class="parent-icon"><i class='bx bx-library'></i></div>
+							<div class="menu-title">Library Reference</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_leaves') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('teacher/leaves'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-x'></i></div>
+							<div class="menu-title">My Leaves</div>
+						</a>
+					</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'teacher_notices') ? 'mm-active' : ''; ?>">
 						<a href="<?= site_url('teacher/notices'); ?>">
 							<div class="parent-icon"><i class='bx bx-broadcast'></i></div>
@@ -273,6 +318,24 @@
 							<div class="menu-title">Exam Results & Cards</div>
 						</a>
 					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_fees') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/fees'); ?>">
+							<div class="parent-icon"><i class='bx bx-credit-card'></i></div>
+							<div class="menu-title">My Fees & Receipts</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_library') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/library'); ?>">
+							<div class="parent-icon"><i class='bx bx-library'></i></div>
+							<div class="menu-title">Borrowed Books</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'student_leaves') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('student/leaves'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-x'></i></div>
+							<div class="menu-title">Leave Applications</div>
+						</a>
+					</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'student_attendance') ? 'mm-active' : ''; ?>">
 						<a href="<?= site_url('student/attendance'); ?>">
 							<div class="parent-icon"><i class='bx bx-calendar-check'></i></div>
@@ -293,7 +356,7 @@
 					</li>
 
 				<?php elseif ($role === 'parent'): ?>
-					<!-- ==================== PARENT PORTAL MENU ==================== -->
+					<!-- ==================== PARENT / GUARDIAN PORTAL MENU ==================== -->
 					<li class="menu-label">PARENT / GUARDIAN PORTAL</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'parent_dashboard') ? 'mm-active' : ''; ?>">
 						<a href="<?= site_url('parent/dashboard'); ?>">
@@ -311,6 +374,18 @@
 						<a href="<?= site_url('parent/results'); ?>">
 							<div class="parent-icon"><i class='bx bx-award'></i></div>
 							<div class="menu-title">Exam Results & Card</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_fees') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/fees'); ?>">
+							<div class="parent-icon"><i class='bx bx-credit-card'></i></div>
+							<div class="menu-title">Fee Dues & Receipts</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'parent_leaves') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('parent/leaves'); ?>">
+							<div class="parent-icon"><i class='bx bx-calendar-x'></i></div>
+							<div class="menu-title">Child Leaves</div>
 						</a>
 					</li>
 					<li class="<?= (isset($active_menu) && $active_menu == 'parent_attendance') ? 'mm-active' : ''; ?>">
@@ -339,6 +414,24 @@
 						<a href="<?= site_url('accountant/dashboard'); ?>">
 							<div class="parent-icon"><i class='bx bx-home-alt'></i></div>
 							<div class="menu-title">Finance Dashboard</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'fee_invoices') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('fees'); ?>">
+							<div class="parent-icon"><i class='bx bx-receipt'></i></div>
+							<div class="menu-title">Fee Invoices & Dues</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'fee_structures') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('fees/structures'); ?>">
+							<div class="parent-icon"><i class='bx bx-cog'></i></div>
+							<div class="menu-title">Fee Structures</div>
+						</a>
+					</li>
+					<li class="<?= (isset($active_menu) && $active_menu == 'fee_defaulters') ? 'mm-active' : ''; ?>">
+						<a href="<?= site_url('fees/defaulters'); ?>">
+							<div class="parent-icon"><i class='bx bx-error-circle'></i></div>
+							<div class="menu-title">Defaulters List</div>
 						</a>
 					</li>
 				<?php endif; ?>

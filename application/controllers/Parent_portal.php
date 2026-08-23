@@ -187,4 +187,78 @@ class Parent_portal extends MY_Controller {
 
 		$this->render('parent/results', $data);
 	}
+
+	// ==================== PHASE 4 FEES & LEAVES ====================
+
+	public function fees($child_id = NULL)
+	{
+		$this->load->model('Fee_model');
+		$data['title'] = 'Child Fee Invoices & Payment Receipts';
+		$data['active_menu'] = 'parent_fees';
+		$data['parent'] = $this->parent;
+		$data['children'] = $this->children;
+
+		if (!$child_id && !empty($this->children)) {
+			$child_id = $this->children[0]->id;
+		} elseif (!$child_id) {
+			$child_id = 1;
+		}
+
+		$data['student']  = $this->Student_model->get_by_id($child_id);
+		$data['invoices'] = $this->Fee_model->get_student_invoices($child_id);
+		$data['payments'] = $this->Fee_model->get_payments();
+
+		$this->render('parent/fees', $data);
+	}
+
+	public function leaves($child_id = NULL)
+	{
+		$this->load->model('Leave_model');
+		$data['title'] = 'Child Leave Applications';
+		$data['active_menu'] = 'parent_leaves';
+		$data['parent'] = $this->parent;
+		$data['children'] = $this->children;
+
+		if (!$child_id && !empty($this->children)) {
+			$child_id = $this->children[0]->id;
+		} elseif (!$child_id) {
+			$child_id = 1;
+		}
+
+		$data['student']     = $this->Student_model->get_by_id($child_id);
+		$data['requests']    = $this->Leave_model->get_leave_requests(['student_id' => $child_id]);
+		$data['leave_types'] = $this->Leave_model->get_leave_types();
+
+		$this->render('parent/leaves', $data);
+	}
+
+	public function apply_leave($child_id = NULL)
+	{
+		$this->load->model('Leave_model');
+		if (!$child_id && !empty($this->children)) {
+			$child_id = $this->children[0]->id;
+		} elseif (!$child_id) {
+			$child_id = 1;
+		}
+
+		$start = strtotime($this->input->post('start_date', TRUE));
+		$end   = strtotime($this->input->post('end_date', TRUE));
+		$days  = max(1, round(($end - $start) / (60 * 60 * 24)) + 1);
+
+		$data = [
+			'school_id'     => 1,
+			'user_type'     => 'student',
+			'student_id'    => $child_id,
+			'leave_type_id' => $this->input->post('leave_type_id', TRUE),
+			'start_date'    => $this->input->post('start_date', TRUE),
+			'end_date'      => $this->input->post('end_date', TRUE),
+			'total_days'    => $days,
+			'reason'        => $this->input->post('reason', TRUE),
+			'status'        => 'pending'
+		];
+
+		$this->Leave_model->apply_leave($data);
+		$this->session->set_flashdata('success', 'Leave application submitted on behalf of your child!');
+		redirect('parent/leaves/' . $child_id);
+	}
 }

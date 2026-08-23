@@ -37,6 +37,31 @@ $route['exams/marks'] = 'exams/marks';
 $route['exams/save_marks'] = 'exams/save_marks';
 $route['exams/report_card/(:num)/(:num)'] = 'exams/report_card/$1/$2';
 
+// Fee Management & Invoicing Routes
+$route['fees'] = 'fees/index';
+$route['fees/structures'] = 'fees/structures';
+$route['fees/store_structure'] = 'fees/store_structure';
+$route['fees/delete_structure/(:num)'] = 'fees/delete_structure/$1';
+$route['fees/generate'] = 'fees/generate';
+$route['fees/collect'] = 'fees/collect';
+$route['fees/receipt/(:num)'] = 'fees/receipt/$1';
+$route['fees/defaulters'] = 'fees/defaulters';
+$route['fees/delete_invoice/(:num)'] = 'fees/delete_invoice/$1';
+
+// Library Management Routes
+$route['library'] = 'library/index';
+$route['library/store_book'] = 'library/store_book';
+$route['library/issues'] = 'library/issues';
+$route['library/issue_book'] = 'library/issue_book';
+$route['library/return_book'] = 'library/return_book';
+$route['library/delete_book/(:num)'] = 'library/delete_book/$1';
+
+// Leave Management Routes
+$route['leaves'] = 'leaves/index';
+$route['leaves/apply'] = 'leaves/apply';
+$route['leaves/submit_apply'] = 'leaves/submit_apply';
+$route['leaves/action'] = 'leaves/action';
+
 // Teacher Workspace Routes
 $route['teacher'] = 'teacher/dashboard';
 $route['teacher/dashboard'] = 'teacher/dashboard';
@@ -50,6 +75,8 @@ $route['teacher/materials'] = 'teacher/materials';
 $route['teacher/assignments'] = 'teacher/assignments';
 $route['teacher/quizzes'] = 'teacher/quizzes';
 $route['teacher/marks'] = 'teacher/enter_marks';
+$route['teacher/leaves'] = 'teacher/leaves';
+$route['teacher/library'] = 'teacher/library';
 
 // Student Portal Routes
 $route['student'] = 'student/dashboard';
@@ -66,6 +93,10 @@ $route['student/quizzes'] = 'student/quizzes';
 $route['student/take_quiz/(:num)'] = 'student/take_quiz/$1';
 $route['student/submit_quiz/(:num)'] = 'student/submit_quiz/$1';
 $route['student/results'] = 'student/results';
+$route['student/fees'] = 'student/fees';
+$route['student/library'] = 'student/library';
+$route['student/leaves'] = 'student/leaves';
+$route['student/apply_leave'] = 'student/apply_leave';
 
 // Parent Portal Routes
 $route['parent'] = 'parent_portal/dashboard';
@@ -80,6 +111,11 @@ $route['parent/assignments'] = 'parent_portal/assignments';
 $route['parent/assignments/(:num)'] = 'parent_portal/assignments/$1';
 $route['parent/results'] = 'parent_portal/results';
 $route['parent/results/(:num)'] = 'parent_portal/results/$1';
+$route['parent/fees'] = 'parent_portal/fees';
+$route['parent/fees/(:num)'] = 'parent_portal/fees/$1';
+$route['parent/leaves'] = 'parent_portal/leaves';
+$route['parent/leaves/(:num)'] = 'parent_portal/leaves/$1';
+$route['parent/apply_leave/(:num)'] = 'parent_portal/apply_leave/$1';
 
 $route['accountant'] = 'accountant/dashboard';
 $route['accountant/dashboard'] = 'accountant/dashboard';

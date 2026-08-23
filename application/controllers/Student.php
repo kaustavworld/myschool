@@ -259,4 +259,74 @@ class Student extends MY_Controller {
 
 		$this->render('student/results', $data);
 	}
+
+	// ==================== PHASE 4 FEES, LIBRARY & LEAVES ====================
+
+	public function fees()
+	{
+		$this->load->model('Fee_model');
+		$data['title'] = 'My Fee Invoices & Payment Receipts';
+		$data['active_menu'] = 'student_fees';
+		$data['student'] = $this->student;
+
+		$student_id = $this->student ? $this->student->id : 1;
+		$data['invoices'] = $this->Fee_model->get_student_invoices($student_id);
+		$data['payments'] = $this->Fee_model->get_payments();
+
+		$this->render('student/fees', $data);
+	}
+
+	public function library()
+	{
+		$this->load->model('Library_model');
+		$data['title'] = 'My Borrowed Library Books';
+		$data['active_menu'] = 'student_library';
+		$data['student'] = $this->student;
+
+		$student_id = $this->student ? $this->student->id : 1;
+		$data['issues'] = $this->Library_model->get_issues(['student_id' => $student_id]);
+		$data['books']  = $this->Library_model->get_books();
+
+		$this->render('student/library', $data);
+	}
+
+	public function leaves()
+	{
+		$this->load->model('Leave_model');
+		$data['title'] = 'My Leave Applications';
+		$data['active_menu'] = 'student_leaves';
+		$data['student'] = $this->student;
+
+		$student_id = $this->student ? $this->student->id : 1;
+		$data['requests']    = $this->Leave_model->get_leave_requests(['student_id' => $student_id]);
+		$data['leave_types'] = $this->Leave_model->get_leave_types();
+
+		$this->render('student/leaves', $data);
+	}
+
+	public function apply_leave()
+	{
+		$this->load->model('Leave_model');
+		$student_id = $this->student ? $this->student->id : 1;
+
+		$start = strtotime($this->input->post('start_date', TRUE));
+		$end   = strtotime($this->input->post('end_date', TRUE));
+		$days  = max(1, round(($end - $start) / (60 * 60 * 24)) + 1);
+
+		$data = [
+			'school_id'     => 1,
+			'user_type'     => 'student',
+			'student_id'    => $student_id,
+			'leave_type_id' => $this->input->post('leave_type_id', TRUE),
+			'start_date'    => $this->input->post('start_date', TRUE),
+			'end_date'      => $this->input->post('end_date', TRUE),
+			'total_days'    => $days,
+			'reason'        => $this->input->post('reason', TRUE),
+			'status'        => 'pending'
+		];
+
+		$this->Leave_model->apply_leave($data);
+		$this->session->set_flashdata('success', 'Leave application submitted to the school administration!');
+		redirect('student/leaves');
+	}
 }
